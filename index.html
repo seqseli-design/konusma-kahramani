@@ -6,12 +6,12 @@
   <title>Konuşma Kahramanı - Metehan</title>
   <style>
     :root {
-      --bg: #eef6ff;
       --card: #ffffff;
       --primary: #ff7a00;
       --primary-dark: #d96200;
       --blue: #2563eb;
       --green: #16a34a;
+      --purple: #7c3aed;
       --text: #1e293b;
       --muted: #64748b;
     }
@@ -30,7 +30,6 @@
       min-height: 100vh;
     }
 
-    /* Hoş Geldin Metehan Açılış Katmanı */
     #welcome-overlay {
       position: fixed;
       inset: 0;
@@ -50,7 +49,7 @@
       border: 2px solid rgba(255, 255, 255, 0.45);
       padding: 8px 16px;
       border-radius: 999px;
-      font-weight: 700;
+      font-weight: 800;
       font-size: 14px;
       margin-bottom: 14px;
     }
@@ -67,7 +66,7 @@
       font-size: 16px;
       max-width: 340px;
       margin: 0 0 28px;
-      opacity: 0.95;
+      opacity: 0.96;
     }
 
     .start-btn {
@@ -87,30 +86,32 @@
       box-shadow: 0 4px 0 #ca8a04;
     }
 
-    /* Üst Bar */
     header {
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(8px);
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 12px 16px;
       border-bottom: 1px solid #e2e8f0;
+      gap: 8px;
     }
 
     .brand {
       font-weight: 900;
-      font-size: 18px;
+      font-size: 16px;
       color: var(--primary);
+      line-height: 1.15;
     }
 
     .pill-group {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       align-items: center;
+      flex-wrap: wrap;
     }
 
     .pill {
@@ -118,9 +119,9 @@
       border: 1px solid #facc15;
       color: #854d0e;
       font-weight: 800;
-      padding: 6px 12px;
+      padding: 6px 10px;
       border-radius: 999px;
-      font-size: 14px;
+      font-size: 12px;
     }
 
     .btn-mini {
@@ -128,14 +129,14 @@
       border: 1px solid #cbd5e1;
       color: var(--text);
       font-weight: 700;
-      padding: 7px 12px;
+      padding: 6px 10px;
       border-radius: 12px;
-      font-size: 13px;
+      font-size: 12px;
       cursor: pointer;
     }
 
     main {
-      max-width: 540px;
+      max-width: 560px;
       margin: 0 auto;
       padding: 14px;
       display: flex;
@@ -144,21 +145,18 @@
     }
 
     .tabs {
-      display: flex;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 4px;
     }
 
     .tab-btn {
-      flex: 1;
-      min-width: 120px;
-      padding: 12px;
-      border-radius: 16px;
+      padding: 11px 8px;
+      border-radius: 15px;
       border: 2px solid #e2e8f0;
       background: #fff;
       font-weight: 800;
-      font-size: 14px;
+      font-size: 13px;
       cursor: pointer;
     }
 
@@ -186,7 +184,7 @@
 
     h2 {
       margin: 0;
-      font-size: 20px;
+      font-size: 19px;
     }
 
     .reward-badge {
@@ -200,7 +198,7 @@
     }
 
     p.desc {
-      margin: 0 0 14px;
+      margin: 0 0 12px;
       color: var(--muted);
       font-size: 14px;
       line-height: 1.45;
@@ -210,17 +208,21 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .veh-btn {
       border: 2px solid #e2e8f0;
       background: #f8fafc;
       border-radius: 14px;
-      padding: 10px 6px;
+      padding: 9px 6px;
       font-weight: 800;
-      font-size: 13px;
+      font-size: 12px;
       cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
     }
 
     .veh-btn.selected {
@@ -231,33 +233,33 @@
 
     .track {
       position: relative;
-      height: 82px;
+      height: 78px;
       border-radius: 18px;
       background: linear-gradient(90deg, #e0f2fe 0%, #fef9c3 55%, #dcfce7 100%);
       border: 2px dashed #94a3b8;
       display: flex;
       align-items: center;
-      padding: 0 16px;
+      padding: 0 14px;
       overflow: hidden;
       margin-bottom: 12px;
     }
 
     .runner {
-      font-size: 36px;
-      transition: transform 0.25s ease;
+      font-size: 34px;
+      transition: transform 0.22s ease;
       transform: translateX(0px);
     }
 
     .finish-flag {
       margin-left: auto;
-      font-size: 30px;
+      font-size: 28px;
     }
 
     .syllables {
       display: flex;
       justify-content: center;
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       flex-wrap: wrap;
     }
 
@@ -266,14 +268,10 @@
       border: 2px solid #93c5fd;
       color: #1d4ed8;
       font-weight: 900;
-      font-size: 18px;
-      padding: 10px 16px;
+      font-size: 17px;
+      padding: 10px 15px;
       border-radius: 14px;
       cursor: pointer;
-    }
-
-    .syl-btn:active {
-      transform: scale(0.95);
     }
 
     .action-row {
@@ -287,10 +285,11 @@
       color: #fff;
       border: none;
       border-radius: 16px;
-      padding: 14px;
-      font-size: 15px;
+      padding: 13px;
+      font-size: 14px;
       font-weight: 800;
       cursor: pointer;
+      width: 100%;
     }
 
     .btn-secondary {
@@ -298,29 +297,105 @@
       color: #0f172a;
       border: none;
       border-radius: 16px;
-      padding: 14px;
-      font-size: 15px;
+      padding: 13px;
+      font-size: 14px;
       font-weight: 800;
       cursor: pointer;
+      width: 100%;
     }
 
     .rocket-box {
       position: relative;
-      height: 170px;
+      height: 140px;
       border-radius: 18px;
       background: linear-gradient(180deg, #090d16 0%, #1e3a8a 100%);
       overflow: hidden;
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      padding-bottom: 14px;
+      padding-bottom: 12px;
       margin-bottom: 12px;
     }
 
     .rocket {
-      font-size: 46px;
-      transition: transform 0.15s ease;
+      font-size: 42px;
+      transition: transform 0.14s ease;
       transform: translateY(0px);
+    }
+
+    .mem-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .mem-card {
+      height: 64px;
+      border-radius: 14px;
+      border: 2px solid #cbd5e1;
+      background: #eff6ff;
+      font-size: 26px;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mem-card.open {
+      background: #fff7ed;
+      border-color: var(--primary);
+    }
+
+    .math-box {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .math-q {
+      font-size: 24px;
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+
+    .math-opts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .opt-btn {
+      background: #eff6ff;
+      border: 2px solid #60a5fa;
+      color: #1e3a8a;
+      font-size: 18px;
+      font-weight: 900;
+      padding: 12px;
+      border-radius: 14px;
+      cursor: pointer;
+    }
+
+    .color-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .color-btn {
+      height: 52px;
+      border-radius: 14px;
+      border: 3px solid #ffffff;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+      cursor: pointer;
+      font-weight: 800;
+      color: #fff;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
     }
 
     .status-line {
@@ -331,92 +406,138 @@
       min-height: 18px;
     }
 
+    .stickers {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      font-size: 24px;
+    }
+
     .hidden {
       display: none !important;
     }
   </style>
 </head>
 <body>
-  <!-- Hoş Geldin Metehan Ekranı -->
   <div id="welcome-overlay">
     <div class="welcome-badge">METEHAN ÖZEL SÜRÜM</div>
     <h1 class="welcome-title">Hoş Geldin<br/>Metehan!</h1>
-    <p class="welcome-sub">Heceleri söyle, arabayı yarıştır ve roketi gökyüzüne uçur!</p>
+    <p class="welcome-sub">Heceler, yarış, roket, hafıza, renkler, matematik ve sürpriz yumurtalar seni bekliyor!</p>
     <button id="start-app-btn" class="start-btn" type="button">Oyuna Başla</button>
   </div>
 
   <header>
-    <div class="brand">Konuşma Kahramanı</div>
+    <div class="brand">Konuşma<br/>Kahramanı</div>
     <div class="pill-group">
       <div class="pill" id="star-pill">Yıldız: 0</div>
+      <button class="btn-mini" id="song-btn" type="button">🎵 Şarkı</button>
       <button class="btn-mini" id="mic-toggle-btn" type="button">Mikrofon: Kapalı</button>
     </div>
   </header>
 
   <main>
     <div class="tabs">
-      <button class="tab-btn active" data-tab="race" type="button">Yarış &amp; Kelime</button>
-      <button class="tab-btn" data-tab="rocket" type="button">Roket Uçurma</button>
-      <button class="tab-btn" data-tab="info" type="button">Metehan Paneli</button>
+      <button class="tab-btn active" data-page="play" type="button">🏎️ Yarış &amp; Roket</button>
+      <button class="tab-btn" data-page="games" type="button">🎮 Mini Oyunlar</button>
+      <button class="tab-btn" data-page="egg" type="button">🥚 Sürpriz</button>
     </div>
 
-    <!-- Sekme 1: Yarış -->
-    <section id="tab-race" class="card">
-      <div class="card-top">
-        <h2>Turbo Yarış</h2>
-        <div class="reward-badge">Harika Gidiyor!</div>
-      </div>
-      <p class="desc">Aracını seç, hecelere bas veya İleri Sür butonuna dokun; bitiş çizgisine ulaş!</p>
+    <!-- SAYFA 1: YARIŞ & ROKET -->
+    <div id="page-play">
+      <section class="card" style="margin-bottom:14px;">
+        <div class="card-top">
+          <h2>Turbo Yarış Arabası</h2>
+          <div class="reward-badge">Harika Söyledi!</div>
+        </div>
+        <p class="desc">Aracını seç, hecelere bas veya İleri Sür butonuna dokun; bitiş çizgisine koşsun!</p>
 
-      <div class="vehicle-grid" id="vehicle-grid">
-        <button class="veh-btn selected" data-icon="🏎️" type="button">F1</button>
-        <button class="veh-btn" data-icon="🚓" type="button">Polis</button>
-        <button class="veh-btn" data-icon="🚒" type="button">İtfaiye</button>
-        <button class="veh-btn" data-icon="🦖" type="button">Dino</button>
-      </div>
+        <div class="vehicle-grid">
+          <button class="veh-btn selected" data-icon="🏎️" data-name="F1" type="button"><span>🏎️</span><span>F1</span></button>
+          <button class="veh-btn" data-icon="🚓" data-name="Polis" type="button"><span>🚓</span><span>Polis</span></button>
+          <button class="veh-btn" data-icon="🚒" data-name="İtfaiye" type="button"><span>🚒</span><span>İtfaiye</span></button>
+          <button class="veh-btn" data-icon="🦖" data-name="Dino" type="button"><span>🦖</span><span>Dino</span></button>
+        </div>
 
-      <div class="track" id="track">
-        <div class="runner" id="runner">🏎️</div>
-        <div class="finish-flag">🏁</div>
-      </div>
+        <div class="track" id="track">
+          <div class="runner" id="runner">🏎️</div>
+          <div class="finish-flag">🏁</div>
+        </div>
 
-      <div class="syllables" id="syllables"></div>
+        <div class="syllables" id="syllables"></div>
 
-      <div class="action-row">
-        <button class="btn-primary" id="drive-btn" type="button">İleri Sür</button>
-        <button class="btn-secondary" id="new-word-btn" type="button">Yeni Kelime</button>
-      </div>
-      <div class="status-line" id="race-status">Hazırız Metehan! Hecelere basarak başla.</div>
-    </section>
+        <div class="action-row">
+          <button class="btn-primary" id="drive-btn" type="button">İleri Sür</button>
+          <button class="btn-secondary" id="new-word-btn" type="button">Yeni Kelime</button>
+        </div>
+        <div class="status-line" id="race-status">Hazırız Metehan! Hecelere basarak başla.</div>
+      </section>
 
-    <!-- Sekme 2: Roket -->
-    <section id="tab-rocket" class="card hidden">
-      <div class="card-top">
-        <h2>Roket Uçurma</h2>
-        <div class="reward-badge">Uzay Görevi</div>
-      </div>
-      <p class="desc">Ses ver veya alttaki Uçur butonuna basılı tut; roket yukarı yükselsin!</p>
+      <section class="card">
+        <div class="card-top">
+          <h2>Roket Uçurma</h2>
+          <div class="reward-badge">Uzay Görevi</div>
+        </div>
+        <p class="desc">"Aaaaaa!" de veya Uçur butonuna basılı tut; roket gökyüzüne yükselsin!</p>
 
-      <div class="rocket-box">
-        <div class="rocket" id="rocket">🚀</div>
-      </div>
+        <div class="rocket-box">
+          <div class="rocket" id="rocket">🚀</div>
+        </div>
 
-      <div class="action-row">
-        <button class="btn-primary" id="rocket-hold-btn" type="button">Basılı Tut: Uçur</button>
-        <button class="btn-secondary" id="rocket-reset-btn" type="button">İndir</button>
-      </div>
-      <div class="status-line" id="rocket-status">Roket rampada bekliyor.</div>
-    </section>
+        <div class="action-row">
+          <button class="btn-primary" id="rocket-hold-btn" type="button">Basılı Tut: Uçur</button>
+          <button class="btn-secondary" id="rocket-reset-btn" type="button">İndir</button>
+        </div>
+        <div class="status-line" id="rocket-status">Roket rampada bekliyor.</div>
+      </section>
+    </div>
 
-    <!-- Sekme 3: Metehan Paneli -->
-    <section id="tab-info" class="card hidden">
-      <h2>Hoş Geldin Metehan</h2>
-      <p class="desc">
-        Bu uygulama Metehan için hazırlandı. Butonlar ve sesler Android içinde donmadan çalışacak şekilde yapılandırıldı.
-      </p>
-      <button class="btn-primary" id="greet-btn" type="button" style="width:100%;">Metehan'ı Selamla</button>
-      <div class="status-line" id="info-status">Ses sistemi hazır.</div>
-    </section>
+    <!-- SAYFA 2: MİNİ OYUNLAR -->
+    <div id="page-games" class="hidden">
+      <section class="card" style="margin-bottom:14px;">
+        <div class="card-top">
+          <h2>Hafıza Kartları</h2>
+          <div class="reward-badge">+1 Yıldız</div>
+        </div>
+        <p class="desc">Aynı iki resmi bul ve yıldız kazan Metehan!</p>
+        <div class="mem-grid" id="mem-grid"></div>
+        <button class="btn-secondary" id="reset-mem-btn" type="button">Kartları Karıştır</button>
+        <div class="status-line" id="mem-status">Eşleşen kartları bul!</div>
+      </section>
+
+      <section class="card" style="margin-bottom:14px;">
+        <div class="card-top">
+          <h2>Toplama &amp; Çıkarma</h2>
+          <div class="reward-badge">+1 Yıldız</div>
+        </div>
+        <div class="math-box">
+          <div class="math-q" id="math-q">2 + 1 = ?</div>
+          <div class="math-opts" id="math-opts"></div>
+        </div>
+        <div class="status-line" id="math-status">Doğru sayıyı seç!</div>
+      </section>
+
+      <section class="card">
+        <div class="card-top">
+          <h2>Renk Avı</h2>
+          <div class="reward-badge">+1 Yıldız</div>
+        </div>
+        <p class="desc" id="color-target">Hedef renk: Kırmızı</p>
+        <div class="color-row" id="color-row"></div>
+        <div class="status-line" id="color-status">İstenen renge dokun!</div>
+      </section>
+    </div>
+
+    <!-- SAYFA 3: SÜRPRİZ YUMURTA -->
+    <div id="page-egg" class="hidden">
+      <section class="card">
+        <h2>Sürpriz Yumurta &amp; Çıkartma Koleksiyonu</h2>
+        <p class="desc" id="egg-desc">Her 3 yıldızda yeni bir sürpriz çıkartma açılır! Şu anki yıldız: 0</p>
+        <button class="btn-primary" id="egg-btn" type="button">Sürpriz Yumurta Aç (3 Yıldız)</button>
+        <div class="stickers" id="stickers"></div>
+        <div class="status-line" id="egg-status">Yıldız toplayıp sürpriz çıkartmayı aç!</div>
+      </section>
+    </div>
   </main>
 
   <script>
@@ -430,6 +551,7 @@
       let analyser = null;
       let micActive = false;
       let holdInterval = null;
+      let wordIndex = 0;
 
       const words = [
         ["A", "RA", "BA"],
@@ -439,17 +561,18 @@
         ["AR", "MU", "T"],
         ["KA", "LEM"]
       ];
-      let wordIndex = 0;
+      const prizes = ["🦖", "🚀", "🏎️", "🦁", "👑", "🌈", "🛸", "⭐"];
 
       const el = {
         welcome: document.getElementById("welcome-overlay"),
         startBtn: document.getElementById("start-app-btn"),
         starPill: document.getElementById("star-pill"),
+        songBtn: document.getElementById("song-btn"),
         micBtn: document.getElementById("mic-toggle-btn"),
-        tabs: document.querySelectorAll(".tab-btn"),
-        tabRace: document.getElementById("tab-race"),
-        tabRocket: document.getElementById("tab-rocket"),
-        tabInfo: document.getElementById("tab-info"),
+        pageBtns: document.querySelectorAll(".tab-btn"),
+        pagePlay: document.getElementById("page-play"),
+        pageGames: document.getElementById("page-games"),
+        pageEgg: document.getElementById("page-egg"),
         vehBtns: document.querySelectorAll(".veh-btn"),
         runner: document.getElementById("runner"),
         track: document.getElementById("track"),
@@ -461,8 +584,19 @@
         rocketHoldBtn: document.getElementById("rocket-hold-btn"),
         rocketResetBtn: document.getElementById("rocket-reset-btn"),
         rocketStatus: document.getElementById("rocket-status"),
-        greetBtn: document.getElementById("greet-btn"),
-        infoStatus: document.getElementById("info-status")
+        memGrid: document.getElementById("mem-grid"),
+        resetMemBtn: document.getElementById("reset-mem-btn"),
+        memStatus: document.getElementById("mem-status"),
+        mathQ: document.getElementById("math-q"),
+        mathOpts: document.getElementById("math-opts"),
+        mathStatus: document.getElementById("math-status"),
+        colorTarget: document.getElementById("color-target"),
+        colorRow: document.getElementById("color-row"),
+        colorStatus: document.getElementById("color-status"),
+        eggDesc: document.getElementById("egg-desc"),
+        eggBtn: document.getElementById("egg-btn"),
+        stickers: document.getElementById("stickers"),
+        eggStatus: document.getElementById("egg-status")
       };
 
       function ensureAudio() {
@@ -477,15 +611,16 @@
         } catch (e) {}
       }
 
-      function playTone(freq = 520, duration = 0.14) {
+      function playChime(freq = 540, duration = 0.12) {
         try {
           ensureAudio();
           if (!audioCtx) return;
           const osc = audioCtx.createOscillator();
           const gain = audioCtx.createGain();
-          osc.type = "triangle";
-          osc.frequency.value = freq;
-          gain.gain.value = 0.12;
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
           osc.connect(gain);
           gain.connect(audioCtx.destination);
           osc.start();
@@ -493,66 +628,212 @@
         } catch (e) {}
       }
 
-      function speak(text) {
+      function playMelody() {
+        const notes = [523, 587, 659, 784, 659, 784];
+        notes.forEach((n, i) => {
+          setTimeout(() => playChime(n, 0.14), i * 140);
+        });
+      }
+
+      function speakSafe(text) {
         try {
-          if ("speechSynthesis" in window) {
-            window.speechSynthesis.cancel();
-            const utter = new SpeechSynthesisUtterance(text);
-            utter.lang = "tr-TR";
-            utter.rate = 0.95;
-            window.speechSynthesis.speak(utter);
+          if ("speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined") {
+            const u = new SpeechSynthesisUtterance(text);
+            u.lang = "tr-TR";
+            u.rate = 0.95;
+            window.speechSynthesis.speak(u);
           }
         } catch (e) {}
       }
 
+      function updateStarsUI() {
+        el.starPill.textContent = "Yıldız: " + stars;
+        el.eggDesc.textContent = "Her 3 yıldızda yeni bir sürpriz çıkartma açılır! Şu anki yıldız: " + stars;
+      }
+
       function addStar(amount = 1) {
         stars += amount;
-        el.starPill.textContent = "Yıldız: " + stars;
+        updateStarsUI();
+      }
+
+      function stepRace(delta, msg) {
+        const maxMove = Math.max(80, el.track.clientWidth - 106);
+        progress = Math.min(maxMove, progress + delta);
+        el.runner.style.transform = "translateX(" + progress + "px)";
+        el.raceStatus.textContent = msg;
+
+        if (progress >= maxMove - 8) {
+          addStar(1);
+          playChime(780, 0.22);
+          speakSafe("Harika Metehan, bitişe ulaştın!");
+          el.raceStatus.textContent = "Bitiş çizgisi! +1 Yıldız kazandın Metehan!";
+          setTimeout(() => {
+            progress = 0;
+            el.runner.style.transform = "translateX(0px)";
+          }, 800);
+        }
+      }
+
+      function stepRocket(delta) {
+        rocketHeight = Math.min(92, rocketHeight + delta);
+        el.rocket.style.transform = "translateY(-" + rocketHeight + "px)";
+        el.rocketStatus.textContent = "Roket yükseliyor: %" + Math.round((rocketHeight / 92) * 100);
+        if (rocketHeight >= 90) {
+          addStar(1);
+          playChime(840, 0.22);
+          el.rocketStatus.textContent = "Uzaya çıktın Metehan! +1 Yıldız!";
+        }
       }
 
       function renderSyllables() {
         el.syllables.innerHTML = "";
-        const current = words[wordIndex];
-        current.forEach((syl, idx) => {
+        words[wordIndex].forEach((syl, idx) => {
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "syl-btn";
           btn.textContent = syl;
           btn.addEventListener("click", () => {
-            playTone(460 + idx * 90, 0.14);
-            speak(syl);
-            stepRace(28, syl + " hecesi okundu!");
+            playChime(460 + idx * 80, 0.14);
+            speakSafe(syl);
+            stepRace(30, syl + " hecesi okundu!");
           });
           el.syllables.appendChild(btn);
         });
       }
 
-      function stepRace(delta, msg) {
-        const maxMove = Math.max(80, el.track.clientWidth - 110);
-        progress = Math.min(maxMove, progress + delta);
-        el.runner.style.transform = "translateX(" + progress + "px)";
-        el.raceStatus.textContent = msg || "İlerliyor...";
+      // Hafıza Kartları
+      let memCards = [];
+      let memOpen = [];
+      let memMatched = 0;
 
-        if (progress >= maxMove - 8) {
-          addStar(1);
-          playTone(780, 0.25);
-          speak("Harika Metehan, bitişe ulaştın!");
-          el.raceStatus.textContent = "Bitiş çizgisi! +1 Yıldız kazandın Metehan!";
-          setTimeout(() => {
-            progress = 0;
-            el.runner.style.transform = "translateX(0px)";
-          }, 900);
+      function initMemory() {
+        const base = ["🚀", "🦖", "🏎️", "⭐"];
+        const deck = [...base, ...base].sort(() => Math.random() - 0.5);
+        memCards = deck.map((sym, i) => ({ id: i, sym, open: false, matched: false }));
+        memOpen = [];
+        memMatched = 0;
+        el.memGrid.innerHTML = "";
+        memCards.forEach((c) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "mem-card";
+          b.textContent = "❓";
+          b.addEventListener("click", () => onMemClick(c, b));
+          c.btn = b;
+          el.memGrid.appendChild(b);
+        });
+        el.memStatus.textContent = "Eşleşen kartları bul!";
+      }
+
+      function onMemClick(card, btn) {
+        if (card.open || card.matched || memOpen.length >= 2) return;
+        playChime(560, 0.1);
+        card.open = true;
+        btn.textContent = card.sym;
+        btn.classList.add("open");
+        memOpen.push(card);
+
+        if (memOpen.length === 2) {
+          const [a, b] = memOpen;
+          if (a.sym === b.sym) {
+            a.matched = true;
+            b.matched = true;
+            memMatched += 2;
+            memOpen = [];
+            playChime(740, 0.15);
+            if (memMatched === memCards.length) {
+              addStar(1);
+              el.memStatus.textContent = "Tüm kartları buldun Metehan! +1 Yıldız!";
+            }
+          } else {
+            setTimeout(() => {
+              a.open = false;
+              b.open = false;
+              a.btn.textContent = "❓";
+              b.btn.textContent = "❓";
+              a.btn.classList.remove("open");
+              b.btn.classList.remove("open");
+              memOpen = [];
+            }, 650);
+          }
         }
       }
 
-      function stepRocket(delta) {
-        rocketHeight = Math.min(115, rocketHeight + delta);
-        el.rocket.style.transform = "translateY(-" + rocketHeight + "px)";
-        el.rocketStatus.textContent = "Roket yükseliyor: %" + Math.round((rocketHeight / 115) * 100);
-        if (rocketHeight >= 110) {
-          addStar(1);
-          el.rocketStatus.textContent = "Uzaya çıktın Metehan! +1 Yıldız!";
+      // Toplama & Çıkarma
+      let mathAnswer = 3;
+
+      function nextMath() {
+        const isPlus = Math.random() > 0.4;
+        let a = Math.floor(Math.random() * 5) + 1;
+        let b = Math.floor(Math.random() * 4) + 1;
+        if (!isPlus && a < b) {
+          const t = a;
+          a = b;
+          b = t;
         }
+        mathAnswer = isPlus ? a + b : a - b;
+        el.mathQ.textContent = a + (isPlus ? " + " : " - ") + b + " = ?";
+
+        const pool = new Set([mathAnswer]);
+        while (pool.size < 3) {
+          pool.add(Math.max(0, mathAnswer + (Math.floor(Math.random() * 5) - 2)));
+        }
+        const opts = Array.from(pool).sort(() => Math.random() - 0.5);
+        el.mathOpts.innerHTML = "";
+        opts.forEach((val) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-btn";
+          btn.textContent = String(val);
+          btn.addEventListener("click", () => {
+            if (val === mathAnswer) {
+              addStar(1);
+              playChime(780, 0.18);
+              speakSafe("Harika! Doğru cevap " + val);
+              el.mathStatus.textContent = "Doğru Metehan! +1 Yıldız!";
+              nextMath();
+            } else {
+              playChime(300, 0.12);
+              el.mathStatus.textContent = "Tekrar deneyelim, bir tane daha seç!";
+            }
+          });
+          el.mathOpts.appendChild(btn);
+        });
+      }
+
+      // Renk Avı
+      const palette = [
+        { name: "Kırmızı", hex: "#ef4444" },
+        { name: "Mavi", hex: "#3b82f6" },
+        { name: "Yeşil", hex: "#22c55e" },
+        { name: "Mor", hex: "#a855f7" }
+      ];
+      let targetColor = palette[0];
+
+      function initColors() {
+        targetColor = palette[Math.floor(Math.random() * palette.length)];
+        el.colorTarget.textContent = "Hedef renk: " + targetColor.name;
+        el.colorRow.innerHTML = "";
+        palette.forEach((c) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "color-btn";
+          b.style.background = c.hex;
+          b.textContent = c.name;
+          b.addEventListener("click", () => {
+            if (c.name === targetColor.name) {
+              addStar(1);
+              playChime(760, 0.16);
+              speakSafe(c.name);
+              el.colorStatus.textContent = "Süper! " + c.name + " rengini buldun! +1 Yıldız!";
+              initColors();
+            } else {
+              playChime(310, 0.12);
+              el.colorStatus.textContent = "Bu " + c.name + ", hedefimiz " + targetColor.name + "!";
+            }
+          });
+          el.colorRow.appendChild(b);
+        });
       }
 
       async function toggleMic() {
@@ -566,12 +847,8 @@
           el.micBtn.textContent = "Mikrofon: Kapalı";
           return;
         }
-
         try {
-          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-            el.raceStatus.textContent = "Bu cihazda mikrofon API yok; butonlarla devam edebilirsin.";
-            return;
-          }
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
           micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
           const src = audioCtx.createMediaStreamSource(micStream);
           analyser = audioCtx.createAnalyser();
@@ -583,7 +860,6 @@
         } catch (err) {
           micActive = false;
           el.micBtn.textContent = "Mikrofon: Kapalı";
-          el.raceStatus.textContent = "Mikrofon izni kapalı; İleri Sür ve hece butonları aktif.";
         }
       }
 
@@ -592,78 +868,71 @@
         try {
           const data = new Uint8Array(analyser.frequencyBinCount);
           analyser.getByteFrequencyData(data);
-          let avg = 0;
-          for (let i = 0; i < data.length; i++) avg += data[i];
-          avg = avg / data.length;
-
-          if (avg > 28) {
-            if (!el.tabRace.classList.contains("hidden")) {
-              stepRace(14, "Ses algılandı! Araba ilerliyor!");
-            }
-            if (!el.tabRocket.classList.contains("hidden")) {
-              stepRocket(8);
-            }
+          let sum = 0;
+          for (let i = 0; i < data.length; i++) sum += data[i];
+          if (sum / data.length > 28) {
+            stepRace(14, "Ses algılandı! İlerliyor!");
+            stepRocket(7);
           }
         } catch (e) {}
         requestAnimationFrame(monitorMic);
       }
 
-      // Açılış Ekranı
       el.startBtn.addEventListener("click", () => {
         ensureAudio();
-        playTone(620, 0.18);
-        speak("Hoş geldin Metehan!");
+        playMelody();
+        speakSafe("Hoş geldin Metehan!");
         el.welcome.classList.add("hidden");
       });
 
-      // Sekmeler
-      el.tabs.forEach((tab) => {
-        tab.addEventListener("click", () => {
-          playTone(500, 0.1);
-          el.tabs.forEach((t) => t.classList.remove("active"));
-          tab.classList.add("active");
-          const target = tab.getAttribute("data-tab");
-          el.tabRace.classList.toggle("hidden", target !== "race");
-          el.tabRocket.classList.toggle("hidden", target !== "rocket");
-          el.tabInfo.classList.toggle("hidden", target !== "info");
+      el.songBtn.addEventListener("click", () => {
+        playMelody();
+      });
+
+      el.pageBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          playChime(520, 0.1);
+          el.pageBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const p = btn.getAttribute("data-page");
+          el.pagePlay.classList.toggle("hidden", p !== "play");
+          el.pageGames.classList.toggle("hidden", p !== "games");
+          el.pageEgg.classList.toggle("hidden", p !== "egg");
         });
       });
 
-      // Araç Seçimi
       el.vehBtns.forEach((btn) => {
         btn.addEventListener("click", () => {
-          playTone(560, 0.12);
+          playChime(520, 0.12);
           el.vehBtns.forEach((b) => b.classList.remove("selected"));
           btn.classList.add("selected");
           currentIcon = btn.getAttribute("data-icon") || "🏎️";
           el.runner.textContent = currentIcon;
-          speak(btn.textContent + " seçildi");
+          speakSafe(btn.getAttribute("data-name") || "Araç");
         });
       });
 
-      // Yarış Butonları
       el.driveBtn.addEventListener("click", () => {
-        playTone(600, 0.14);
-        stepRace(32, "Vınn! Araba hızlandı!");
+        playChime(600, 0.13);
+        stepRace(34, "Vınn! Araba hızlandı!");
       });
 
       el.newWordBtn.addEventListener("click", () => {
-        playTone(440, 0.12);
+        playChime(450, 0.12);
         wordIndex = (wordIndex + 1) % words.length;
         progress = 0;
         el.runner.style.transform = "translateX(0px)";
         renderSyllables();
-        const fullWord = words[wordIndex].join("");
-        speak(fullWord);
-        el.raceStatus.textContent = "Yeni kelime: " + fullWord;
+        const word = words[wordIndex].join("");
+        speakSafe(word);
+        el.raceStatus.textContent = "Yeni kelime: " + word;
       });
 
-      // Roket Kontrolleri
       function startHold() {
         ensureAudio();
         clearInterval(holdInterval);
         holdInterval = setInterval(() => {
-          playTone(420 + rocketHeight * 3, 0.08);
+          playChime(430 + rocketHeight * 3, 0.08);
           stepRocket(7);
         }, 120);
       }
@@ -684,217 +953,32 @@
         el.rocketStatus.textContent = "Roket rampaya indi.";
       });
 
-      el.greetBtn.addEventListener("click", () => {
-        playTone(700, 0.18);
-        speak("Hoş geldin Metehan! Harika bir kahramansın!");
-        el.infoStatus.textContent = "Hoş geldin Metehan! Ses testi çalındı.";
+      el.resetMemBtn.addEventListener("click", initMemory);
+
+      el.eggBtn.addEventListener("click", () => {
+        if (stars < 3) {
+          playChime(320, 0.12);
+          el.eggStatus.textContent = "Henüz 3 yıldız olmadı (" + stars + "/3). Oyunlarla yıldız topla!";
+          return;
+        }
+        stars -= 3;
+        updateStarsUI();
+        const gift = prizes[Math.floor(Math.random() * prizes.length)];
+        const span = document.createElement("span");
+        span.textContent = gift;
+        el.stickers.appendChild(span);
+        playMelody();
+        el.eggStatus.textContent = "Sürpriz çıkartma açıldı: " + gift;
       });
 
       el.micBtn.addEventListener("click", toggleMic);
 
       renderSyllables();
+      updateStarsUI();
+      initMemory();
+      nextMath();
+      initColors();
     })();
   </script>
 </body>
 </html>
-s, '🚓', 'Polis Arabası')">🚓<br/>Polis</div>
-        <div class="choice-card" data-car="🚒" onclick="selectCar(this, '🚒', 'İtfaiye')">🚒<br/>İtfaiye</div>
-        <div class="choice-card" data-car="🦖" onclick="selectCar(this, '🦖', 'Dinozor')">🦖<br/>Dino</div>
-      </div>
-
-      <div class="track">
-        <div class="racer" id="racerEl">🏎️</div>
-        <div class="finish-flag">🏁</div>
-      </div>
-
-      <div style="text-align:center; font-weight:900; font-size:1.3rem;" id="raceWordTitle">A - RA - BA</div>
-      <div class="syllables" id="raceSyllables"></div>
-
-      <div class="grid-2" style="margin-top:8px;">
-        <button class="btn btn-primary" onclick="advanceRacer(1)">▶️ İleri Sür (Sesli)</button>
-        <button class="btn btn-soft" onclick="nextRaceWord()">🔄 Yeni Kelime</button>
-      </div>
-
-      <hr style="margin:18px 0; border:none; border-top:2px dashed #e2e8f0;" />
-
-      <div class="section-title"><span>🚀 Roket Uçurma (Ses & Nefes)</span></div>
-      <p class="hint">"Aaaaaa!" de veya üfle; mikrofon çalışmazsa alttaki <b>Basılı Tut</b> butonuna basarak da roketi uçurabilirsin.</p>
-
-      <div class="rocket-sky">
-        <div class="rocket" id="rocketEl">🚀</div>
-      </div>
-
-      <div class="grid-2">
-        <button class="btn btn-purple" id="micRocketBtn" onclick="toggleMicRocket()">🎤 Mikrofonu Aç/Kapat</button>
-        <button class="btn btn-blue"
-          onmousedown="startHoldRocket()" onmouseup="stopHoldRocket()" onmouseleave="stopHoldRocket()"
-          ontouchstart="event.preventDefault(); startHoldRocket()" ontouchend="stopHoldRocket()">
-          🚀 Basılı Tut: Aaa De!
-        </button>
-      </div>
-      <div class="status-note" id="micStatus">Mikrofon durumu: Hazır (İzin verilmezse "Basılı Tut" butonu tam çalışır).</div>
-    </section>
-
-    <!-- 2. AYNA & SES -->
-    <section class="card tab-panel" id="tab-mirror" style="display:none;">
-      <div class="section-title">
-        <span>🪞 Canlı Ayna & Ağız Jimnastiği</span>
-        <button class="btn btn-green btn-sm" onclick="awardStar('Süper taklit!')">⭐ Harika Söyledi!</button>
-      </div>
-      <p class="hint">Ön kamerayı açıp komik hareketleri ve hayvan seslerini aynada birlikte deneyin.</p>
-
-      <video id="mirrorVideo" autoplay playsinline muted></video>
-      <div class="grid-2" style="margin-top:10px;">
-        <button class="btn btn-blue" onclick="startCamera()">📷 Kamerayı Aç</button>
-        <button class="btn btn-soft" onclick="stopCamera()">⏹️ Kamerayı Kapat</button>
-      </div>
-      <div class="status-note" id="camStatus">Kamera durumu: Kapalı (Tarayıcı/APK izni gerekir; kapalıyken de egzersizler çalışır).</div>
-
-      <div class="syllables" style="margin-top:12px;">
-        <button class="syl-btn" onclick="speak('Dilini dışarı çıkar ve geri çek!')">👅 Dil Çıkar</button>
-        <button class="syl-btn" onclick="speak('Yanaklarını şişir, kocaman balon yap!')">🎈 Balon Yanak</button>
-        <button class="syl-btn" onclick="speak('Dudaklarını büz ve kocaman bir öpücük gönder!')">😘 Öpücük</button>
-      </div>
-
-      <h3 style="margin:14px 0 8px;">🐾 Hayvanlar & Sesleri</h3>
-      <div class="grid-4" id="animalsGrid"></div>
-    </section>
-
-    <!-- 3. RENK & ŞEKİL -->
-    <section class="card tab-panel" id="tab-colors" style="display:none;">
-      <div class="section-title">
-        <span>🎨 Renkler, Karıştırma & Şekiller</span>
-        <button class="btn btn-green btn-sm" onclick="awardStar('Renk ve şekil ustası!')">⭐ Harika Söyledi!</button>
-      </div>
-      <p class="hint">Renklere ve şekillere dokun, adını söyle; iki renk seçip karıştırmayı dene!</p>
-
-      <div class="grid-4" id="colorsGrid"></div>
-
-      <div class="scene-box" id="mixBox" style="margin-top:12px; font-size:1.1rem; font-weight:800;">
-        Renk Karıştırıcı: İki renge dokun (Örn: Mavi + Sarı)
-      </div>
-
-      <h3 style="margin:14px 0 8px;">🔷 Şekiller Dünyası</h3>
-      <div class="grid-3" id="shapesGrid"></div>
-    </section>
-
-    <!-- 4. TOPLAMA & ÇIKARMA -->
-    <section class="card tab-panel" id="tab-math" style="display:none;">
-      <div class="section-title">
-        <span>🧮 Görsel Toplama & Çıkarma</span>
-        <button class="btn btn-soft btn-sm" onclick="newMathRound()">🎲 Yeni Soru</button>
-      </div>
-      <p class="hint">Her tur yeni hikâye gelir. Say, cevabı yüksek sesle söyle ve doğru sayıya dokun!</p>
-
-      <div style="font-size:1.15rem; font-weight:900; text-align:center;" id="mathQuestion">Hazırlanıyor...</div>
-      <div class="scene-box" id="mathScene"></div>
-      <div class="grid-3" id="mathOptions"></div>
-      <div class="status-note" id="mathFeedback">Cevabı seçtiğinde yıldız kazanırsın.</div>
-    </section>
-
-    <!-- 5. SAHNE & ŞARKI -->
-    <section class="card tab-panel" id="tab-story" style="display:none;">
-      <div class="section-title">
-        <span>🎬 Öğretici Mini Sahne</span>
-        <button class="btn btn-green btn-sm" onclick="awardStar('Sahneyi harika takip etti!')">⭐ Yıldız Ver</button>
-      </div>
-
-      <div class="grid-2">
-        <button class="btn btn-blue btn-sm" onclick="playStory('rocket')">🚀 Roket Uzaya Gidiyor</button>
-        <button class="btn btn-purple btn-sm" onclick="playStory('garden')">🌈 Renklerin Bahçesi</button>
-      </div>
-
-      <div class="stage-anim" id="storyStage">
-        <div class="actor" id="storyActor" style="left:12%;">🚀</div>
-      </div>
-      <div class="status-note" id="storyCaption">Bir hikâye sahnesi seç, hem izle hem birlikte seslendir!</div>
-
-      <hr style="margin:16px 0; border:none; border-top:2px dashed #e2e8f0;" />
-
-      <div class="section-title"><span>🎵 Ritimli Çocuk Şarkıları</span></div>
-      <div class="grid-3">
-        <button class="btn btn-primary btn-sm" onclick="playSong('colors')">🎨 Renkler</button>
-        <button class="btn btn-blue btn-sm" onclick="playSong('numbers')">🚂 Sayılar</button>
-        <button class="btn btn-green btn-sm" onclick="playSong('animals')">🐾 Hayvanlar</button>
-      </div>
-
-      <div class="lyrics-box" id="songLyrics">Bir şarkı seç; nakarat geldiğinde "🎤 Sıra Sende!" diye birlikte söyleyin.</div>
-      <button class="btn btn-purple" style="width:100%;" onclick="singChorus()">🎤 Sıra Sende! Nakaratı Söyle</button>
-    </section>
-
-    <!-- 6. OYUN & DİKKAT -->
-    <section class="card tab-panel" id="tab-games" style="display:none;">
-      <div class="section-title">
-        <span>🐍 Sesli Yılan Oyunu (Çocuk Modu)</span>
-        <button class="btn btn-green btn-sm" onclick="startSnake()">▶️ Başlat / Yenile</button>
-      </div>
-      <p class="hint">Meyve/yıldız topladıkça adını söyler. Yanınca üzülmez, kaldığı yerden devam eder!</p>
-
-      <canvas class="game-canvas" id="snakeCanvas" width="360" height="240"></canvas>
-      <div class="grid-3" style="margin-top:8px;">
-        <div></div>
-        <button class="btn btn-soft btn-sm" onclick="setSnakeDir(0,-1)">⬆️</button>
-        <div></div>
-        <button class="btn btn-soft btn-sm" onclick="setSnakeDir(-1,0)">⬅️</button>
-        <button class="btn btn-soft btn-sm" onclick="setSnakeDir(0,1)">⬇️</button>
-        <button class="btn btn-soft btn-sm" onclick="setSnakeDir(1,0)">➡️</button>
-      </div>
-
-      <hr style="margin:16px 0; border:none; border-top:2px dashed #e2e8f0;" />
-
-      <div class="section-title">
-        <span>🧱 Büyük Bloklu Küp Oyunu</span>
-        <button class="btn btn-blue btn-sm" onclick="newCubeRound()">🎲 Yeni Blok</button>
-      </div>
-      <p class="hint">Büyük renkli blokları boş yerlere yerleştirip satır tamamla!</p>
-      <canvas class="game-canvas" id="cubeCanvas" width="360" height="220"></canvas>
-      <div class="grid-3" style="margin-top:8px;">
-        <button class="btn btn-soft btn-sm" onclick="moveCube(-1,0)">⬅️ Sol</button>
-        <button class="btn btn-primary btn-sm" onclick="moveCube(0,1)">⬇️ İndir</button>
-        <button class="btn btn-soft btn-sm" onclick="moveCube(1,0)">➡️ Sağ</button>
-      </div>
-
-      <hr style="margin:16px 0; border:none; border-top:2px dashed #e2e8f0;" />
-
-      <div class="section-title">
-        <span>🃏 3D Hafıza Kartları</span>
-        <button class="btn btn-purple btn-sm" onclick="initMemory()">🔄 Kartları Karıştır</button>
-      </div>
-      <div class="grid-4" id="memoryGrid"></div>
-
-      <hr style="margin:16px 0; border:none; border-top:2px dashed #e2e8f0;" />
-
-      <div class="section-title">
-        <span>🎩 Sihirli Bardaklar (Göz Takibi)</span>
-        <button class="btn btn-primary btn-sm" onclick="startCups()">▶️ Karıştır</button>
-      </div>
-      <p class="hint">Yıldız hangi bardağın altında? Gözlerinle takip et ve dokun!</p>
-      <div class="grid-3" id="cupsRow"></div>
-    </section>
-
-    <!-- 7. HAFTAM -->
-    <section class="card tab-panel" id="tab-weekly" style="display:none;">
-      <div class="section-title">
-        <span>📝 Haftanın Kelimeleri</span>
-        <button class="btn btn-green btn-sm" onclick="awardStar('Haftanın kelimesi tamam!')">⭐ Yıldız Ver</button>
-      </div>
-      <p class="hint">Ebeveyn menüsünden terapistin verdiği kelimeleri ekleyebilir, buradan hece hece çalışabilirsiniz.</p>
-      <div id="weeklyList" class="syllables"></div>
-      <div class="scene-box" id="weeklyPracticeBox" style="font-size:1.3rem; font-weight:900;">
-        Bir kelime seçip birlikte söyleyelim!
-      </div>
-    </section>
-  </main>
-
-  <!-- KOLEKSİYON MODAL -->
-  <div class="modal-backdrop" id="collectionModal" onclick="closeModal(event, 'collectionModal')">
-    <div class="modal" onclick="event.stopPropagation()">
-      <h3>🥚 Sürpriz Yumurta & Çıkartma Koleksiyonu</h3>
-      <p class="hint">Her 5 yıldızda yeni bir sürpriz çıkartma açılır! Şu anki yıldız: <b id="modalStars">0</b></p>
-      <button class="btn btn-primary" style="width:100%; margin-bottom:12px;" onclick="openEgg()">🥚 Sürpriz Yumurta Aç (5 ⭐)</button>
-      <div class="grid-4" id="stickersGrid"></div>
-    </div>
-  </div>
-
-  <!-- EBEVEYN MODAL -->
-  <div class="modal-backdrop" id="parentMo
