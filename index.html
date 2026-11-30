@@ -11,7 +11,6 @@
       --primary-dark: #d96200;
       --blue: #2563eb;
       --green: #16a34a;
-      --purple: #7c3aed;
       --text: #1e293b;
       --muted: #64748b;
     }
@@ -406,6 +405,13 @@
       min-height: 18px;
     }
 
+    .voice-note {
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      padding-bottom: 10px;
+    }
+
     .stickers {
       display: flex;
       gap: 8px;
@@ -443,7 +449,6 @@
       <button class="tab-btn" data-page="egg" type="button">🥚 Sürpriz</button>
     </div>
 
-    <!-- SAYFA 1: YARIŞ & ROKET -->
     <div id="page-play">
       <section class="card" style="margin-bottom:14px;">
         <div class="card-top">
@@ -492,7 +497,6 @@
       </section>
     </div>
 
-    <!-- SAYFA 2: MİNİ OYUNLAR -->
     <div id="page-games" class="hidden">
       <section class="card" style="margin-bottom:14px;">
         <div class="card-top">
@@ -528,7 +532,6 @@
       </section>
     </div>
 
-    <!-- SAYFA 3: SÜRPRİZ YUMURTA -->
     <div id="page-egg" class="hidden">
       <section class="card">
         <h2>Sürpriz Yumurta &amp; Çıkartma Koleksiyonu</h2>
@@ -538,6 +541,8 @@
         <div class="status-line" id="egg-status">Yıldız toplayıp sürpriz çıkartmayı aç!</div>
       </section>
     </div>
+
+    <div class="voice-note" id="voice-status">Ses motoru kontrol ediliyor...</div>
   </main>
 
   <script>
@@ -552,6 +557,7 @@
       let micActive = false;
       let holdInterval = null;
       let wordIndex = 0;
+      let cachedVoices = [];
 
       const words = [
         ["A", "RA", "BA"],
@@ -596,8 +602,30 @@
         eggDesc: document.getElementById("egg-desc"),
         eggBtn: document.getElementById("egg-btn"),
         stickers: document.getElementById("stickers"),
-        eggStatus: document.getElementById("egg-status")
+        eggStatus: document.getElementById("egg-status"),
+        voiceStatus: document.getElementById("voice-status")
       };
+
+      function loadVoices() {
+        try {
+          if ("speechSynthesis" in window) {
+            cachedVoices = window.speechSynthesis.getVoices() || [];
+            const trVoice = cachedVoices.find((v) => /tr/i.test(v.lang));
+            if (trVoice) {
+              el.voiceStatus.textContent = "Türkçe ses bulundu: " + trVoice.name;
+            } else if (cachedVoices.length > 0) {
+              el.voiceStatus.textContent = "Ses bulundu (" + cachedVoices[0].lang + "), melodi + ses aktif.";
+            } else {
+              el.voiceStatus.textContent = "WebView sistem TTS sesi beklemede; melodi/ton sesi aktif.";
+            }
+          }
+        } catch (e) {}
+      }
+
+      if ("speechSynthesis" in window) {
+        loadVoices();
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+      }
 
       function ensureAudio() {
         try {
@@ -637,12 +665,23 @@
 
       function speakSafe(text) {
         try {
-          if ("speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined") {
-            const u = new SpeechSynthesisUtterance(text);
-            u.lang = "tr-TR";
-            u.rate = 0.95;
-            window.speechSynthesis.speak(u);
+          if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") {
+            return;
           }
+          if (!cachedVoices.length) {
+            cachedVoices = window.speechSynthesis.getVoices() || [];
+          }
+          const utter = new SpeechSynthesisUtterance(text);
+          const trVoice = cachedVoices.find((v) => /tr/i.test(v.lang));
+          if (trVoice) {
+            utter.voice = trVoice;
+            utter.lang = trVoice.lang;
+          } else {
+            utter.lang = "tr-TR";
+          }
+          utter.rate = 0.95;
+          utter.pitch = 1.05;
+          window.speechSynthesis.speak(utter);
         } catch (e) {}
       }
 
@@ -666,319 +705,4 @@
           addStar(1);
           playChime(780, 0.22);
           speakSafe("Harika Metehan, bitişe ulaştın!");
-          el.raceStatus.textContent = "Bitiş çizgisi! +1 Yıldız kazandın Metehan!";
-          setTimeout(() => {
-            progress = 0;
-            el.runner.style.transform = "translateX(0px)";
-          }, 800);
-        }
-      }
-
-      function stepRocket(delta) {
-        rocketHeight = Math.min(92, rocketHeight + delta);
-        el.rocket.style.transform = "translateY(-" + rocketHeight + "px)";
-        el.rocketStatus.textContent = "Roket yükseliyor: %" + Math.round((rocketHeight / 92) * 100);
-        if (rocketHeight >= 90) {
-          addStar(1);
-          playChime(840, 0.22);
-          el.rocketStatus.textContent = "Uzaya çıktın Metehan! +1 Yıldız!";
-        }
-      }
-
-      function renderSyllables() {
-        el.syllables.innerHTML = "";
-        words[wordIndex].forEach((syl, idx) => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "syl-btn";
-          btn.textContent = syl;
-          btn.addEventListener("click", () => {
-            playChime(460 + idx * 80, 0.14);
-            speakSafe(syl);
-            stepRace(30, syl + " hecesi okundu!");
-          });
-          el.syllables.appendChild(btn);
-        });
-      }
-
-      // Hafıza Kartları
-      let memCards = [];
-      let memOpen = [];
-      let memMatched = 0;
-
-      function initMemory() {
-        const base = ["🚀", "🦖", "🏎️", "⭐"];
-        const deck = [...base, ...base].sort(() => Math.random() - 0.5);
-        memCards = deck.map((sym, i) => ({ id: i, sym, open: false, matched: false }));
-        memOpen = [];
-        memMatched = 0;
-        el.memGrid.innerHTML = "";
-        memCards.forEach((c) => {
-          const b = document.createElement("button");
-          b.type = "button";
-          b.className = "mem-card";
-          b.textContent = "❓";
-          b.addEventListener("click", () => onMemClick(c, b));
-          c.btn = b;
-          el.memGrid.appendChild(b);
-        });
-        el.memStatus.textContent = "Eşleşen kartları bul!";
-      }
-
-      function onMemClick(card, btn) {
-        if (card.open || card.matched || memOpen.length >= 2) return;
-        playChime(560, 0.1);
-        card.open = true;
-        btn.textContent = card.sym;
-        btn.classList.add("open");
-        memOpen.push(card);
-
-        if (memOpen.length === 2) {
-          const [a, b] = memOpen;
-          if (a.sym === b.sym) {
-            a.matched = true;
-            b.matched = true;
-            memMatched += 2;
-            memOpen = [];
-            playChime(740, 0.15);
-            if (memMatched === memCards.length) {
-              addStar(1);
-              el.memStatus.textContent = "Tüm kartları buldun Metehan! +1 Yıldız!";
-            }
-          } else {
-            setTimeout(() => {
-              a.open = false;
-              b.open = false;
-              a.btn.textContent = "❓";
-              b.btn.textContent = "❓";
-              a.btn.classList.remove("open");
-              b.btn.classList.remove("open");
-              memOpen = [];
-            }, 650);
-          }
-        }
-      }
-
-      // Toplama & Çıkarma
-      let mathAnswer = 3;
-
-      function nextMath() {
-        const isPlus = Math.random() > 0.4;
-        let a = Math.floor(Math.random() * 5) + 1;
-        let b = Math.floor(Math.random() * 4) + 1;
-        if (!isPlus && a < b) {
-          const t = a;
-          a = b;
-          b = t;
-        }
-        mathAnswer = isPlus ? a + b : a - b;
-        el.mathQ.textContent = a + (isPlus ? " + " : " - ") + b + " = ?";
-
-        const pool = new Set([mathAnswer]);
-        while (pool.size < 3) {
-          pool.add(Math.max(0, mathAnswer + (Math.floor(Math.random() * 5) - 2)));
-        }
-        const opts = Array.from(pool).sort(() => Math.random() - 0.5);
-        el.mathOpts.innerHTML = "";
-        opts.forEach((val) => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "opt-btn";
-          btn.textContent = String(val);
-          btn.addEventListener("click", () => {
-            if (val === mathAnswer) {
-              addStar(1);
-              playChime(780, 0.18);
-              speakSafe("Harika! Doğru cevap " + val);
-              el.mathStatus.textContent = "Doğru Metehan! +1 Yıldız!";
-              nextMath();
-            } else {
-              playChime(300, 0.12);
-              el.mathStatus.textContent = "Tekrar deneyelim, bir tane daha seç!";
-            }
-          });
-          el.mathOpts.appendChild(btn);
-        });
-      }
-
-      // Renk Avı
-      const palette = [
-        { name: "Kırmızı", hex: "#ef4444" },
-        { name: "Mavi", hex: "#3b82f6" },
-        { name: "Yeşil", hex: "#22c55e" },
-        { name: "Mor", hex: "#a855f7" }
-      ];
-      let targetColor = palette[0];
-
-      function initColors() {
-        targetColor = palette[Math.floor(Math.random() * palette.length)];
-        el.colorTarget.textContent = "Hedef renk: " + targetColor.name;
-        el.colorRow.innerHTML = "";
-        palette.forEach((c) => {
-          const b = document.createElement("button");
-          b.type = "button";
-          b.className = "color-btn";
-          b.style.background = c.hex;
-          b.textContent = c.name;
-          b.addEventListener("click", () => {
-            if (c.name === targetColor.name) {
-              addStar(1);
-              playChime(760, 0.16);
-              speakSafe(c.name);
-              el.colorStatus.textContent = "Süper! " + c.name + " rengini buldun! +1 Yıldız!";
-              initColors();
-            } else {
-              playChime(310, 0.12);
-              el.colorStatus.textContent = "Bu " + c.name + ", hedefimiz " + targetColor.name + "!";
-            }
-          });
-          el.colorRow.appendChild(b);
-        });
-      }
-
-      async function toggleMic() {
-        ensureAudio();
-        if (micActive) {
-          if (micStream) {
-            micStream.getTracks().forEach((t) => t.stop());
-            micStream = null;
-          }
-          micActive = false;
-          el.micBtn.textContent = "Mikrofon: Kapalı";
-          return;
-        }
-        try {
-          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
-          micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-          const src = audioCtx.createMediaStreamSource(micStream);
-          analyser = audioCtx.createAnalyser();
-          analyser.fftSize = 256;
-          src.connect(analyser);
-          micActive = true;
-          el.micBtn.textContent = "Mikrofon: Açık";
-          monitorMic();
-        } catch (err) {
-          micActive = false;
-          el.micBtn.textContent = "Mikrofon: Kapalı";
-        }
-      }
-
-      function monitorMic() {
-        if (!micActive || !analyser) return;
-        try {
-          const data = new Uint8Array(analyser.frequencyBinCount);
-          analyser.getByteFrequencyData(data);
-          let sum = 0;
-          for (let i = 0; i < data.length; i++) sum += data[i];
-          if (sum / data.length > 28) {
-            stepRace(14, "Ses algılandı! İlerliyor!");
-            stepRocket(7);
-          }
-        } catch (e) {}
-        requestAnimationFrame(monitorMic);
-      }
-
-      el.startBtn.addEventListener("click", () => {
-        ensureAudio();
-        playMelody();
-        speakSafe("Hoş geldin Metehan!");
-        el.welcome.classList.add("hidden");
-      });
-
-      el.songBtn.addEventListener("click", () => {
-        playMelody();
-      });
-
-      el.pageBtns.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          playChime(520, 0.1);
-          el.pageBtns.forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          const p = btn.getAttribute("data-page");
-          el.pagePlay.classList.toggle("hidden", p !== "play");
-          el.pageGames.classList.toggle("hidden", p !== "games");
-          el.pageEgg.classList.toggle("hidden", p !== "egg");
-        });
-      });
-
-      el.vehBtns.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          playChime(520, 0.12);
-          el.vehBtns.forEach((b) => b.classList.remove("selected"));
-          btn.classList.add("selected");
-          currentIcon = btn.getAttribute("data-icon") || "🏎️";
-          el.runner.textContent = currentIcon;
-          speakSafe(btn.getAttribute("data-name") || "Araç");
-        });
-      });
-
-      el.driveBtn.addEventListener("click", () => {
-        playChime(600, 0.13);
-        stepRace(34, "Vınn! Araba hızlandı!");
-      });
-
-      el.newWordBtn.addEventListener("click", () => {
-        playChime(450, 0.12);
-        wordIndex = (wordIndex + 1) % words.length;
-        progress = 0;
-        el.runner.style.transform = "translateX(0px)";
-        renderSyllables();
-        const word = words[wordIndex].join("");
-        speakSafe(word);
-        el.raceStatus.textContent = "Yeni kelime: " + word;
-      });
-
-      function startHold() {
-        ensureAudio();
-        clearInterval(holdInterval);
-        holdInterval = setInterval(() => {
-          playChime(430 + rocketHeight * 3, 0.08);
-          stepRocket(7);
-        }, 120);
-      }
-
-      function stopHold() {
-        clearInterval(holdInterval);
-      }
-
-      el.rocketHoldBtn.addEventListener("pointerdown", startHold);
-      window.addEventListener("pointerup", stopHold);
-      el.rocketHoldBtn.addEventListener("touchstart", startHold, { passive: true });
-      window.addEventListener("touchend", stopHold);
-
-      el.rocketResetBtn.addEventListener("click", () => {
-        stopHold();
-        rocketHeight = 0;
-        el.rocket.style.transform = "translateY(0px)";
-        el.rocketStatus.textContent = "Roket rampaya indi.";
-      });
-
-      el.resetMemBtn.addEventListener("click", initMemory);
-
-      el.eggBtn.addEventListener("click", () => {
-        if (stars < 3) {
-          playChime(320, 0.12);
-          el.eggStatus.textContent = "Henüz 3 yıldız olmadı (" + stars + "/3). Oyunlarla yıldız topla!";
-          return;
-        }
-        stars -= 3;
-        updateStarsUI();
-        const gift = prizes[Math.floor(Math.random() * prizes.length)];
-        const span = document.createElement("span");
-        span.textContent = gift;
-        el.stickers.appendChild(span);
-        playMelody();
-        el.eggStatus.textContent = "Sürpriz çıkartma açıldı: " + gift;
-      });
-
-      el.micBtn.addEventListener("click", toggleMic);
-
-      renderSyllables();
-      updateStarsUI();
-      initMemory();
-      nextMath();
-      initColors();
-    })();
-  </script>
-</body>
-</html>
+          el.ra
