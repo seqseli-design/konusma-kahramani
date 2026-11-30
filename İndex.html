@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#ff7b00" />
+  <title>Konuşma Kahramanı</title>
+  <style>
+    :root {
+      --bg: #fff8eb;
+      --card: #ffffff;
+      --ink: #1e293b;
+      --muted: #64748b;
+      --primary: #ff7b00;
+      --primary-dark: #e06500;
+      --secondary: #2563eb;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --purple: #7c3aed;
+      --radius: 20px;
+      --shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, #fff4d6 0%, #fff8eb 45%, #eef6ff 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      padding-bottom: 36px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid #fde68a;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 900;
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill {
+      background: #fef3c7;
+      border: 2px solid #f59e0b;
+      color: #92400e;
+      font-weight: 800;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 16px;
+      padding: 12px 16px;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.14);
+    }
+
+    .btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.14);
+    }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-blue { background: var(--secondary); color: #fff; }
+    .btn-green { background: var(--success); color: #fff; }
+    .btn-purple { background: var(--purple); color: #fff; }
+    .btn-soft { background: #e2e8f0; color: var(--ink); box-shadow: 0 4px 0 #cbd5e1; }
+    .btn-sm { padding: 8px 12px; font-size: 0.88rem; border-radius: 12px; }
+
+    .tabs {
+      display: flex;
+      overflow-x: auto;
+      gap: 8px;
+      padding: 10px 14px;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab {
+      flex: 0 0 auto;
+      background: #fff;
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 10px 14px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary-dark);
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 8px 14px 24px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      border: 2px solid #f1f5f9;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      margin: 0 0 8px;
+      font-size: 1.25rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .hint {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.4;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+
+    .choice-card {
+      background: #f8fafc;
+      border: 3px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 12px 8px;
+      text-align: center;
+      cursor: pointer;
+      font-weight: 800;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .choice-card:active { transform: scale(0.97); }
+    .choice-card.selected { border-color: var(--primary); background: #fff7ed; }
+    .emoji-big { font-size: 2.3rem; display: block; margin-bottom: 4px; }
+
+    .track {
+      position: relative;
+      height: 82px;
+      background: linear-gradient(90deg, #dcfce7, #fef9c3, #fee2e2);
+      border-radius: 18px;
+      border: 2px dashed #94a3b8;
+      display: flex;
+      align-items: center;
+      padding: 0 14px;
+      overflow: hidden;
+      margin: 12px 0;
+    }
+
+    .racer {
+      position: relative;
+      font-size: 2.5rem;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .finish-flag {
+      margin-left: auto;
+      font-size: 2rem;
+    }
+
+    .rocket-sky {
+      position: relative;
+      height: 210px;
+      border-radius: 20px;
+      background: linear-gradient(180deg, #090d26 0%, #1e1b4b 60%, #38bdf8 100%);
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 14px;
+      margin: 12px 0;
+    }
+
+    .rocket {
+      font-size: 3.1rem;
+      transition: transform 0.15s ease-out;
+      filter: drop-shadow(0 0 12px rgba(251, 146, 60, 0.8));
+    }
+
+    .syllables {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin: 12px 0;
+    }
+
+    .syl-btn {
+      background: #eff6ff;
+      border: 2px solid #60a5fa;
+      color: #1d4ed8;
+      font-size: 1.2rem;
+      font-weight: 900;
+      padding: 10px 16px;
+      border-radius: 14px;
+      cursor: pointer;
+    }
+
+    video, canvas.game-canvas {
+      width: 100%;
+      border-radius: 18px;
+      background: #0f172a;
+      display: block;
+    }
+
+    video {
+      max-height: 260px;
+      object-fit: cover;
+      transform: scaleX(-1);
+    }
+
+    .scene-box {
+      min-height: 120px;
+      background: #f0f9ff;
+      border: 2px solid #bae6fd;
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 2rem;
+      margin: 10px 0;
+    }
+
+    .stage-anim {
+      height: 170px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #bae6fd 0%, #dcfce7 75%, #86efac 100%);
+      position: relative;
+      overflow: hidden;
+      margin: 10px 0;
+      border: 2px solid #7dd3fc;
+    }
+
+    .actor {
+      position: absolute;
+      font-size: 2.6rem;
+      bottom: 22px;
+      transition: all 0.5s ease;
+    }
+
+    .lyrics-box {
+      background: #fdf4ff;
+      border: 2px solid #e879f9;
+      border-radius: 16px;
+      padding: 12px;
+      font-size: 1.05rem;
+      line-height: 1.65;
+      font-weight: 700;
+      margin: 10px 0;
+    }
+
+    .mem-card {
+      height: 82px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      color: #fff;
+      font-size: 1.8rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .mem-card.revealed {
+      background: #fff;
+      color: var(--ink);
+      border: 3px solid #3b82f6;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 60;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: #fff;
+      border-radius: 22px;
+      max-width: 520px;
+      width: 100%;
+      max-height: 86vh;
+      overflow-y: auto;
+      padding: 18px;
+    }
+
+    input, textarea {
+      width: 100%;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 10px;
+      font-size: 1rem;
+      font-family: inherit;
+      margin: 6px 0 12px;
+    }
+
+    .status-note {
+      font-size: 0.85rem;
+      color: #334155;
+      background: #f1f5f9;
+      padding: 8px 12px;
+      border-radius: 12px;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">🦸 Konuşma Kahramanı</div>
+    <div class="top-actions">
+      <button class="pill" id="starsPill" onclick="openCollection()">⭐ <span id="starCount">0</span></button>
+      <button class="pill" onclick="openParentModal()">🔒 Ebeveyn</button>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabsBar">
+    <button class="tab active" data-tab="race">🏎️ Yarış & Roket</button>
+    <button class="tab" data-tab="mirror">🪞 Ayna & Ses</button>
+    <button class="tab" data-tab="colors">🎨 Renk & Şekil</button>
+    <button class="tab" data-tab="math">🧮 Toplama & Çıkarma</button>
+    <button class="tab" data-tab="story">🎬 Sahne & Şarkı</button>
+    <button class="tab" data-tab="games">🕹️ Oyun & Dikkat</button>
+    <button class="tab" data-tab="weekly">📝 Haftam</button>
+  </nav>
+
+  <main class="container">
+    <!-- 1. YARIŞ & ROKET -->
+    <section class="card tab-panel" id="tab-race">
+      <div class="section-title">
+        <span>🏎️ Turbo Yarış Arabası</span>
+        <button class="btn btn-green btn-sm" onclick="awardStar('Harika söyledin!')">⭐ Harika Söyledi!</button>
+      </div>
+      <p class="hint">Arabanı seç, hecelere basıp birlikte söyle ya da mikrofonla ses ver; araba bitiş çizgisine koşsun!</p>
+
+      <div class="grid-4" id="carPicker">
+        <div class="choice-card selected" data-car="🏎️" onclick="selectCar(this, '🏎️', 'Yarış Arabası')">🏎️<br/>F1</div>
+        <div class="choice-card" data-car="🚓" onclick="selectCar(this, '🚓', 'Polis Arabası')">🚓<br/>Polis</div>
+        <div class="choice-card" data-car="🚒" onclick="selectCar(this, '🚒', 'İtfaiye')">🚒<br/>İtfaiye</div>
+        <div class="choice-card" data-car="🦖" onclick="selectCar(this, '🦖', 'Dinozor')">🦖<br/>Dino</div>
+      </div>
+
+      <div class="track">
+        <div class="racer" id="racerEl">🏎️</div>
+        <div class="finish-flag">🏁</div>
+      </div>
+
+      <div style="text-align:center; font-weight:900; font-size:1.3rem;" id="raceWordTitle">A - RA - BA</div>
+      <div class="syllables" id="raceSyllables"></div>
+
+      <div class="grid-2" style="margin-top:8px;">
+        <button class="btn btn-primary" onclick="advanceRacer(1)">▶️ İleri Sür (Sesli)</button>
+        <button class="btn btn-soft" onclick="nextRaceWord()">🔄 Yeni Kelime</button>
+      </div>
+
+      <hr style="margin:18px 0; border:none; border-top:2px dashed #e2e8f0;" />
+
+      <div class="section-title"><span>🚀 Roket Uçurma (Ses & Nefes)</span></div>
+      <p class="hint">"Aaaaaa!" de veya üfle; mikrofon çalışmazsa alttaki <b>Basılı Tut</b> butonuna basarak da roketi uçurabilirsin.</p>
+
+      <div class="rocket-sky">
+        <div class="rocket" id="rocketEl">🚀</div>
+      </div>
+
+      <div class="grid-2">
+        <button class="btn btn-purple" id="micRocketBtn" onclick="toggleMicRocket()">🎤 Mikrofonu Aç/Kapat</button>
+        <button class="btn btn-blue"
+          onmousedown="startHoldRocket()" onmouseup="stopHoldRocket()" onmouseleave="stopHoldRocket()"
+          ontouchstart="event.preventDefault(); startHoldRocket()" ontouchend="stopHoldRocket()">
+          🚀 Basılı Tut: Aaa De!
+        </button>
+      </div>
+      <div class="status-note" id="micStatus">Mikrofon durumu: Hazır (İzin verilmezse "Basılı Tut" butonu tam çalışır).</div>
+    </section>
+
+    <!-- 2. AYNA & SES -->
+    <section class="card tab-panel" id="tab-mirror" style="display:none;">
+      <div class="section-title">
+        <span>🪞 Canlı Ayna & Ağız Jimnastiği</span>
+        <button class="btn btn-green btn-sm" onclick="awardStar('Süper taklit!')">⭐ Harika Söyledi!</button>
+      </div>
+      <p class="hint">Ön kamerayı açıp komik hareketleri ve hayvan seslerini aynada birlikte deneyin.</p>
+
+      <video id="mirrorVideo" autoplay playsinline muted></video>
+      <div class="grid-2" style="margin-top:10px;">
+        <button class="btn btn-blue" onclick="startCamera()">📷 Kamerayı Aç</button>
+        <button class="btn btn-soft" onclick="stopCamera()">⏹️ Kamerayı Kapat</button>
+      </div>
+      <div class="status-note" id="camStatus">Kamera durumu: Kapalı (Tarayıcı/APK izni gerekir; kapalıyken de egzersizler çalışır).</div>
+
+      <div class="syllables" style="margin-top:12px;">
+        <button class="syl-btn" onclick="speak('Dilini dışarı çıkar ve geri çek!')">👅 Dil Çıkar</button>
+        <button class="syl-btn" onclick="speak('Yanaklarını şişir, kocaman balon yap!')">🎈 Balon Yanak</button>
+        <button class="syl-btn" onclick="speak('Dudaklarını büz ve kocaman bir öpücük gönder!')">😘 Öpücük</button>
+      </div>
+
+      <h3 style="margin:14px 0 8px;">🐾 Hayvanlar & Sesleri</h3>
+      <div class="grid-4" id="animalsGrid"></div>
+    </section>
+
+    <!-- 3. RENK & ŞEKİL -->
+    <section class="card tab-panel" id="tab-colors" style="display:none;">
+      <div class="section-title">
+        <span>🎨 Renkler, Karıştırma & Şekiller</span>
+        <button class="btn btn-green btn-sm" onclick="awardStar('Renk ve şekil ustası!')">⭐ Harika Söyledi!</button>
+      </div>
+      <p class="hint">Renklere ve şekillere dokun, adını söyle; iki renk seçip karıştırmayı dene!</p>
+
+      <div class="grid-4" id="colorsGrid"></div>
+
+      <div class="scene-box" id="mixBox" style="margin-top:12px; font-size:1.1rem; font-weight:800;">
+        Renk Karıştırıcı: İki renge dokun (Örn: Mavi + Sarı)
+      </div>
+
+      <h3 style="margin:14px 0 8px;">🔷 Şekiller Dünyası</h3>
+      <div class="grid-3" id="shapesGrid"></div>
+    </section>
+
+    <!-- 4. TOPLAMA & ÇIKARMA -->
+    <section class="card tab-panel" id="tab-math" style="display:none;">
+      <div class="section-title">
+        <span>🧮 Görsel Toplama & Çıkarma</span>
+        <button class="btn btn-soft btn-sm" onclick="newMathRound()">🎲 Yeni Soru</button>
+      </div>
+      <p class="hint">Her tur yeni hikâye gelir. Say, cevabı yüksek sesle söyle ve doğru sayıya dokun!</p>
+
+      <div style="font-size:1.15rem; font-weight:900; text-align:center;" id="mathQuestion">Hazırlanıyor...</div>
+      <div class="scene-box" id="mathScene"></div>
+      <div class="grid-3" id="mathOptions"></div>
+      <div class="status-note" id="mathFeedback">Cevabı seçtiğinde yıldız kazanırsın.</div>
+    </section>
+
+    <!-- 5. SAHNE & ŞARKI -->
+    <section class="card tab-panel" id="tab-story" style="display:none;">
+      <div class="section-title">
+        <span>🎬 Öğretici Mini Sahne</span>
+        <button class="btn btn-green btn-sm" onclick="awardStar('Sahneyi harika takip etti!')">⭐ Yıldız Ver</button>
+      </div>
+
+      <div class="grid-2">
+        <button class="btn btn-blue btn-sm" onclick="playStory('rocket')">🚀 Roket Uzaya Gidiyor</button>
+        <button class="btn btn-purple btn-sm" onclick="playStory('garden')">🌈 Renklerin Bahçesi</button>
+      </div>
+
+      <div class="stage-anim" id="storyStage">
+        <div class="actor" id="storyActor" style="left:12%;">🚀</div>
+      </div>
+      <div class="status-note" id="storyCaption">Bir hikâye sahnesi seç, hem izle hem birlikte seslendir!</div>
+
+      <hr style="margin:16px 0; border:none; border-top:2px dashed #e2e8f0;" />
+
+      <div class="section-title"><span>🎵 Ritimli Çocuk Şarkıları</span></div>
+      <div class="grid-3">
+        <button class="btn btn-primary btn-sm" onclick="playSong('colors')">🎨 Renkler</button>
+        <button class="btn btn-blue btn-sm" onclick="playSong('numbers')">🚂 Sayılar</button>
+        <button class="btn btn-green btn-sm" onclick="playSong('animals')">🐾 Hayvanlar</button>
+      </div>
+
+      <div class="lyrics-box" id="songLyrics">Bir şarkı seç; nakarat geldiğinde "🎤 Sıra Sende!" diye birlikte söyleyin.</div>
+      <button class="btn btn-purple" style="width:100%;" onclick="singChorus()">🎤 Sıra Sende! Nakaratı Söyle</button>
+    </section>
+
+    <!-- 6. OYUN & DİKKAT -->
+    <section class="card tab-panel" id="tab-games" style="display:none;">
+      <div class="section-title">
+        <span>🐍 Sesli Yılan Oyunu (Çocuk Modu)</span>
+        <button class="btn btn-green btn-sm" onclick="startSnake()">▶️ Başlat / Yenile</button>
+      </div>
+      <p class="hint">Meyve/yıldız topladıkça adını söyler. Yanınca üzülmez, kaldığı yerden devam eder!</p>
+
+      <canvas class="game-canvas" id="snakeCanvas" width="360" height="240"></canvas>
+      <div class="grid-3" style="margin-top:8px;">
+        <div></div>
+        <button class="btn btn-soft btn-sm" onclick="setSnakeDir(0,-1)">⬆️</button>
+        <div></div>
+        <button class="btn btn-soft btn-sm" onclick="setSnakeDir(-1,0)">⬅️</button>
+        <button class="btn btn-soft btn-sm" onclick="setSnakeDir(0,1)">⬇️</button>
+        <button class="btn btn-soft btn-sm" onclick="setSnakeDir(1,0)">➡️</button>
+      </div>
+
+      <hr style="margin:16px 0; border:none; border-top:2px dashed #e2e8f0;" />
+
+      <div class="section-title">
+        <span>🧱 Büyük Bloklu Küp Oyunu</span>
+        <button class="btn btn-blue btn-sm" onclick="newCubeRound()">🎲 Yeni Blok</button>
+      </div>
+      <p class="hint">Büyük renkli blokları boş yerlere yerleştirip satır tamamla!</p>
+      <canvas class="game-canvas" id="cubeCanvas" width="360" height="220"></canvas>
+      <div class="grid-3" style="margin-top:8px;">
+        <button class="btn btn-soft btn-sm" onclick="moveCube(-1,0)">⬅️ Sol</button>
+        <button class="btn btn-primary btn-sm" onclick="moveCube(0,1)">⬇️ İndir</button>
+        <button class="btn btn-soft btn-sm" onclick="moveCube(1,0)">➡️ Sağ</button>
+      </div>
+
+      <hr style="margin:16px 0; border:none; border-top:2px dashed #e2e8f0;" />
+
+      <div class="section-title">
+        <span>🃏 3D Hafıza Kartları</span>
+        <button class="btn btn-purple btn-sm" onclick="initMemory()">🔄 Kartları Karıştır</button>
+      </div>
+      <div class="grid-4" id="memoryGrid"></div>
+
+      <hr style="margin:16px 0; border:none; border-top:2px dashed #e2e8f0;" />
+
+      <div class="section-title">
+        <span>🎩 Sihirli Bardaklar (Göz Takibi)</span>
+        <button class="btn btn-primary btn-sm" onclick="startCups()">▶️ Karıştır</button>
+      </div>
+      <p class="hint">Yıldız hangi bardağın altında? Gözlerinle takip et ve dokun!</p>
+      <div class="grid-3" id="cupsRow"></div>
+    </section>
+
+    <!-- 7. HAFTAM -->
+    <section class="card tab-panel" id="tab-weekly" style="display:none;">
+      <div class="section-title">
+        <span>📝 Haftanın Kelimeleri</span>
+        <button class="btn btn-green btn-sm" onclick="awardStar('Haftanın kelimesi tamam!')">⭐ Yıldız Ver</button>
+      </div>
+      <p class="hint">Ebeveyn menüsünden terapistin verdiği kelimeleri ekleyebilir, buradan hece hece çalışabilirsiniz.</p>
+      <div id="weeklyList" class="syllables"></div>
+      <div class="scene-box" id="weeklyPracticeBox" style="font-size:1.3rem; font-weight:900;">
+        Bir kelime seçip birlikte söyleyelim!
+      </div>
+    </section>
+  </main>
+
+  <!-- KOLEKSİYON MODAL -->
+  <div class="modal-backdrop" id="collectionModal" onclick="closeModal(event, 'collectionModal')">
+    <div class="modal" onclick="event.stopPropagation()">
+      <h3>🥚 Sürpriz Yumurta & Çıkartma Koleksiyonu</h3>
+      <p class="hint">Her 5 yıldızda yeni bir sürpriz çıkartma açılır! Şu anki yıldız: <b id="modalStars">0</b></p>
+      <button class="btn btn-primary" style="width:100%; margin-bottom:12px;" onclick="openEgg()">🥚 Sürpriz Yumurta Aç (5 ⭐)</button>
+      <div class="grid-4" id="stickersGrid"></div>
+    </div>
+  </div>
+
+  <!-- EBEVEYN MODAL -->
+  <div class="modal-backdrop" id="parentMo
