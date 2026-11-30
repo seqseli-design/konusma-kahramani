@@ -41,10 +41,30 @@ jobs:
           {
             "appId": "com.seqseli.konusmakahramani",
             "appName": "Konusma Kahramani",
-            "webDir": "www"
+            "webDir": "www",
+            "android": {
+              "allowMixedContent": true
+            }
           }
           EOF
           npx cap add android
+          python3 -c '
+          p = "android/app/src/main/AndroidManifest.xml"
+          with open(p, "r", encoding="utf-8") as f:
+              c = f.read()
+          perm = "<uses-permission android:name=\"android.permission.RECORD_AUDIO\" />\n"
+          if "RECORD_AUDIO" not in c and "<application" in c:
+              c = c.replace("<application", perm + "    <application", 1)
+          with open(p, "w", encoding="utf-8") as f:
+              f.write(c)
+          '
+          if [ -f logo.png ]; then
+            for d in android/app/src/main/res/mipmap-*; do
+              cp logo.png "$d/ic_launcher.png"
+              cp logo.png "$d/ic_launcher_round.png"
+              cp logo.png "$d/ic_launcher_foreground.png"
+            done
+          fi
           npx cap copy android
 
       - name: Build Debug APK
