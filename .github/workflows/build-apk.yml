@@ -59,10 +59,12 @@ jobs:
               f.write(c)
           '
           if [ -f logo.png ]; then
-            for d in android/app/src/main/res/mipmap-*; do
-              cp logo.png "$d/ic_launcher.png"
-              cp logo.png "$d/ic_launcher_round.png"
-              cp logo.png "$d/ic_launcher_foreground.png"
+            for d in android/app/src/main/res/mipmap-mdpi android/app/src/main/res/mipmap-hdpi android/app/src/main/res/mipmap-xhdpi android/app/src/main/res/mipmap-xxhdpi android/app/src/main/res/mipmap-xxxhdpi; do
+              if [ -d "$d" ]; then
+                cp logo.png "$d/ic_launcher.png"
+                cp logo.png "$d/ic_launcher_round.png"
+                cp logo.png "$d/ic_launcher_foreground.png"
+              fi
             done
           fi
           npx cap copy android
