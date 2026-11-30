@@ -10,7 +10,6 @@
       --primary: #ff7a00;
       --primary-dark: #d96200;
       --blue: #2563eb;
-      --green: #16a34a;
       --text: #1e293b;
       --muted: #64748b;
     }
@@ -32,7 +31,7 @@
     #welcome-overlay {
       position: fixed;
       inset: 0;
-      z-index: 999;
+      z-index: 9999;
       background: linear-gradient(160deg, #0ea5e9 0%, #2563eb 55%, #f59e0b 100%);
       display: flex;
       flex-direction: column;
@@ -405,13 +404,6 @@
       min-height: 18px;
     }
 
-    .voice-note {
-      font-size: 12px;
-      color: var(--muted);
-      text-align: center;
-      padding-bottom: 10px;
-    }
-
     .stickers {
       display: flex;
       gap: 8px;
@@ -430,7 +422,7 @@
     <div class="welcome-badge">METEHAN ÖZEL SÜRÜM</div>
     <h1 class="welcome-title">Hoş Geldin<br/>Metehan!</h1>
     <p class="welcome-sub">Heceler, yarış, roket, hafıza, renkler, matematik ve sürpriz yumurtalar seni bekliyor!</p>
-    <button id="start-app-btn" class="start-btn" type="button">Oyuna Başla</button>
+    <button id="start-app-btn" class="start-btn" type="button" onclick="window.enterMetehanApp && window.enterMetehanApp()">Oyuna Başla</button>
   </div>
 
   <header>
@@ -541,168 +533,164 @@
         <div class="status-line" id="egg-status">Yıldız toplayıp sürpriz çıkartmayı aç!</div>
       </section>
     </div>
-
-    <div class="voice-note" id="voice-status">Ses motoru kontrol ediliyor...</div>
   </main>
 
   <script>
+    window.enterMetehanApp = function () {
+      try {
+        var ov = document.getElementById("welcome-overlay");
+        if (ov) {
+          ov.style.display = "none";
+          ov.classList.add("hidden");
+        }
+      } catch (e) {}
+
+      try {
+        if ("speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined") {
+          var u = new SpeechSynthesisUtterance("Hoş geldin Metehan");
+          u.lang = "tr-TR";
+          window.speechSynthesis.speak(u);
+        }
+      } catch (e) {}
+    };
+
     (function () {
-      let stars = 0;
-      let progress = 0;
-      let rocketHeight = 0;
-      let currentIcon = "🏎️";
-      let audioCtx = null;
-      let micStream = null;
-      let analyser = null;
-      let micActive = false;
-      let holdInterval = null;
-      let wordIndex = 0;
-      let cachedVoices = [];
+      try {
+        var stars = 0;
+        var progress = 0;
+        var rocketHeight = 0;
+        var currentIcon = "🏎️";
+        var audioCtx = null;
+        var micStream = null;
+        var analyser = null;
+        var micActive = false;
+        var holdInterval = null;
+        var wordIndex = 0;
 
-      const words = [
-        ["A", "RA", "BA"],
-        ["RO", "KET"],
-        ["TO", "P"],
-        ["EL", "MA"],
-        ["AR", "MU", "T"],
-        ["KA", "LEM"]
-      ];
-      const prizes = ["🦖", "🚀", "🏎️", "🦁", "👑", "🌈", "🛸", "⭐"];
+        var words = [
+          ["A", "RA", "BA"],
+          ["RO", "KET"],
+          ["TO", "P"],
+          ["EL", "MA"],
+          ["AR", "MU", "T"],
+          ["KA", "LEM"]
+        ];
+        var prizes = ["🦖", "🚀", "🏎️", "🦁", "👑", "🌈", "🛸", "⭐"];
 
-      const el = {
-        welcome: document.getElementById("welcome-overlay"),
-        startBtn: document.getElementById("start-app-btn"),
-        starPill: document.getElementById("star-pill"),
-        songBtn: document.getElementById("song-btn"),
-        micBtn: document.getElementById("mic-toggle-btn"),
-        pageBtns: document.querySelectorAll(".tab-btn"),
-        pagePlay: document.getElementById("page-play"),
-        pageGames: document.getElementById("page-games"),
-        pageEgg: document.getElementById("page-egg"),
-        vehBtns: document.querySelectorAll(".veh-btn"),
-        runner: document.getElementById("runner"),
-        track: document.getElementById("track"),
-        syllables: document.getElementById("syllables"),
-        driveBtn: document.getElementById("drive-btn"),
-        newWordBtn: document.getElementById("new-word-btn"),
-        raceStatus: document.getElementById("race-status"),
-        rocket: document.getElementById("rocket"),
-        rocketHoldBtn: document.getElementById("rocket-hold-btn"),
-        rocketResetBtn: document.getElementById("rocket-reset-btn"),
-        rocketStatus: document.getElementById("rocket-status"),
-        memGrid: document.getElementById("mem-grid"),
-        resetMemBtn: document.getElementById("reset-mem-btn"),
-        memStatus: document.getElementById("mem-status"),
-        mathQ: document.getElementById("math-q"),
-        mathOpts: document.getElementById("math-opts"),
-        mathStatus: document.getElementById("math-status"),
-        colorTarget: document.getElementById("color-target"),
-        colorRow: document.getElementById("color-row"),
-        colorStatus: document.getElementById("color-status"),
-        eggDesc: document.getElementById("egg-desc"),
-        eggBtn: document.getElementById("egg-btn"),
-        stickers: document.getElementById("stickers"),
-        eggStatus: document.getElementById("egg-status"),
-        voiceStatus: document.getElementById("voice-status")
-      };
+        var startBtn = document.getElementById("start-app-btn");
+        if (startBtn) {
+          startBtn.addEventListener("click", window.enterMetehanApp);
+        }
 
-      function loadVoices() {
-        try {
-          if ("speechSynthesis" in window) {
-            cachedVoices = window.speechSynthesis.getVoices() || [];
-            const trVoice = cachedVoices.find((v) => /tr/i.test(v.lang));
-            if (trVoice) {
-              el.voiceStatus.textContent = "Türkçe ses bulundu: " + trVoice.name;
-            } else if (cachedVoices.length > 0) {
-              el.voiceStatus.textContent = "Ses bulundu (" + cachedVoices[0].lang + "), melodi + ses aktif.";
-            } else {
-              el.voiceStatus.textContent = "WebView sistem TTS sesi beklemede; melodi/ton sesi aktif.";
+        var starPill = document.getElementById("star-pill");
+        var songBtn = document.getElementById("song-btn");
+        var micBtn = document.getElementById("mic-toggle-btn");
+        var pageBtns = document.querySelectorAll(".tab-btn");
+        var pagePlay = document.getElementById("page-play");
+        var pageGames = document.getElementById("page-games");
+        var pageEgg = document.getElementById("page-egg");
+        var vehBtns = document.querySelectorAll(".veh-btn");
+        var runner = document.getElementById("runner");
+        var track = document.getElementById("track");
+        var syllables = document.getElementById("syllables");
+        var driveBtn = document.getElementById("drive-btn");
+        var newWordBtn = document.getElementById("new-word-btn");
+        var raceStatus = document.getElementById("race-status");
+        var rocket = document.getElementById("rocket");
+        var rocketHoldBtn = document.getElementById("rocket-hold-btn");
+        var rocketResetBtn = document.getElementById("rocket-reset-btn");
+        var rocketStatus = document.getElementById("rocket-status");
+        var memGrid = document.getElementById("mem-grid");
+        var resetMemBtn = document.getElementById("reset-mem-btn");
+        var memStatus = document.getElementById("mem-status");
+        var mathQ = document.getElementById("math-q");
+        var mathOpts = document.getElementById("math-opts");
+        var mathStatus = document.getElementById("math-status");
+        var colorTarget = document.getElementById("color-target");
+        var colorRow = document.getElementById("color-row");
+        var colorStatus = document.getElementById("color-status");
+        var eggDesc = document.getElementById("egg-desc");
+        var eggBtn = document.getElementById("egg-btn");
+        var stickers = document.getElementById("stickers");
+        var eggStatus = document.getElementById("egg-status");
+
+        function ensureAudio() {
+          try {
+            if (!audioCtx) {
+              var Ctx = window.AudioContext || window.webkitAudioContext;
+              if (Ctx) audioCtx = new Ctx();
             }
+            if (audioCtx && audioCtx.state === "suspended") {
+              audioCtx.resume();
+            }
+          } catch (e) {}
+        }
+
+        function playChime(freq, duration) {
+          try {
+            ensureAudio();
+            if (!audioCtx) return;
+            var osc = audioCtx.createOscillator();
+            var gain = audioCtx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(freq || 540, audioCtx.currentTime);
+            gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + (duration || 0.12));
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + (duration || 0.12));
+          } catch (e) {}
+        }
+
+        function playMelody() {
+          var notes = [523, 587, 659, 784, 659, 784];
+          for (var i = 0; i < notes.length; i++) {
+            (function (n, idx) {
+              setTimeout(function () { playChime(n, 0.14); }, idx * 140);
+            })(notes[i], i);
           }
-        } catch (e) {}
-      }
+        }
 
-      if ("speechSynthesis" in window) {
-        loadVoices();
-        window.speechSynthesis.onvoiceschanged = loadVoices;
-      }
+        function speakSafe(text) {
+          try {
+            if ("speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined") {
+              var u = new SpeechSynthesisUtterance(text);
+              u.lang = "tr-TR";
+              u.rate = 0.95;
+              window.speechSynthesis.speak(u);
+            }
+          } catch (e) {}
+        }
 
-      function ensureAudio() {
-        try {
-          if (!audioCtx) {
-            const Ctx = window.AudioContext || window.webkitAudioContext;
-            if (Ctx) audioCtx = new Ctx();
+        function updateStarsUI() {
+          if (starPill) starPill.textContent = "Yıldız: " + stars;
+          if (eggDesc) eggDesc.textContent = "Her 3 yıldızda yeni bir sürpriz çıkartma açılır! Şu anki yıldız: " + stars;
+        }
+
+        function addStar(amount) {
+          stars += (amount || 1);
+          updateStarsUI();
+        }
+
+        function stepRace(delta, msg) {
+          var maxMove = Math.max(80, (track ? track.clientWidth : 280) - 106);
+          progress = Math.min(maxMove, progress + delta);
+          if (runner) runner.style.transform = "translateX(" + progress + "px)";
+          if (raceStatus) raceStatus.textContent = msg;
+
+          if (progress >= maxMove - 8) {
+            addStar(1);
+            playChime(780, 0.22);
+            speakSafe("Harika Metehan, bitişe ulaştın!");
+            if (raceStatus) raceStatus.textContent = "Bitiş çizgisi! +1 Yıldız kazandın Metehan!";
+            setTimeout(function () {
+              progress = 0;
+              if (runner) runner.style.transform = "translateX(0px)";
+            }, 800);
           }
-          if (audioCtx && audioCtx.state === "suspended") {
-            audioCtx.resume();
-          }
-        } catch (e) {}
-      }
+        }
 
-      function playChime(freq = 540, duration = 0.12) {
-        try {
-          ensureAudio();
-          if (!audioCtx) return;
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-          gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start();
-          osc.stop(audioCtx.currentTime + duration);
-        } catch (e) {}
-      }
-
-      function playMelody() {
-        const notes = [523, 587, 659, 784, 659, 784];
-        notes.forEach((n, i) => {
-          setTimeout(() => playChime(n, 0.14), i * 140);
-        });
-      }
-
-      function speakSafe(text) {
-        try {
-          if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") {
-            return;
-          }
-          if (!cachedVoices.length) {
-            cachedVoices = window.speechSynthesis.getVoices() || [];
-          }
-          const utter = new SpeechSynthesisUtterance(text);
-          const trVoice = cachedVoices.find((v) => /tr/i.test(v.lang));
-          if (trVoice) {
-            utter.voice = trVoice;
-            utter.lang = trVoice.lang;
-          } else {
-            utter.lang = "tr-TR";
-          }
-          utter.rate = 0.95;
-          utter.pitch = 1.05;
-          window.speechSynthesis.speak(utter);
-        } catch (e) {}
-      }
-
-      function updateStarsUI() {
-        el.starPill.textContent = "Yıldız: " + stars;
-        el.eggDesc.textContent = "Her 3 yıldızda yeni bir sürpriz çıkartma açılır! Şu anki yıldız: " + stars;
-      }
-
-      function addStar(amount = 1) {
-        stars += amount;
-        updateStarsUI();
-      }
-
-      function stepRace(delta, msg) {
-        const maxMove = Math.max(80, el.track.clientWidth - 106);
-        progress = Math.min(maxMove, progress + delta);
-        el.runner.style.transform = "translateX(" + progress + "px)";
-        el.raceStatus.textContent = msg;
-
-        if (progress >= maxMove - 8) {
-          addStar(1);
-          playChime(780, 0.22);
-          speakSafe("Harika Metehan, bitişe ulaştın!");
-          el.ra
+        function stepRocket(delta) {
+          rocketHeight = Math.min(92, rocketHeight + delta);
+          if (rocket) rocket.style.transform = "translateY(-" + rocketHeight + "px)";
