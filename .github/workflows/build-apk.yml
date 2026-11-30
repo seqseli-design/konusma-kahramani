@@ -28,10 +28,22 @@ jobs:
       - name: Prepare web app and Capacitor
         run: |
           mkdir -p www
-          cp index.html www/index.html || echo "<h1>Konusma Kahramani</h1>" > www/index.html
+          if [ -f index.html ]; then
+            cp index.html www/index.html
+          elif [ -f İndex.html ]; then
+            cp İndex.html www/index.html
+          else
+            echo "<h1>Konusma Kahramani</h1>" > www/index.html
+          fi
           npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android
-          npx cap init "Konusma Kahramani" "com.seqseli.konusmakahramani" --web-dir www --non-interactive
+          cat << 'EOF' > capacitor.config.json
+          {
+            "appId": "com.seqseli.konusmakahramani",
+            "appName": "Konusma Kahramani",
+            "webDir": "www"
+          }
+          EOF
           npx cap add android
           npx cap copy android
 
