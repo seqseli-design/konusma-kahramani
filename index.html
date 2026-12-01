@@ -5,79 +5,530 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Konuşma Kahramanı - Metehan</title>
   <style>
-    *{box-sizing:border-box;-webkit-tap-highlight-color:rgba(255,122,0,.25)}
-    body{margin:0;font-family:system-ui,sans-serif;background:linear-gradient(180deg,#dbeafe,#f8fafc 45%,#fef3c7);color:#1e293b;min-height:100vh}
-    #welcome-overlay{position:fixed;inset:0;z-index:9999;background:linear-gradient(160deg,#0ea5e9,#2563eb 55%,#f59e0b);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;color:#fff}
-    .start-btn{background:#fde047;color:#0f172a;border:none;border-radius:22px;padding:18px 34px;font-size:20px;font-weight:900;box-shadow:0 8px 0 #ca8a04;cursor:pointer}
-    header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid #e2e8f0;gap:6px}
-    .brand{font-weight:900;font-size:15px;color:#ff7a00;line-height:1.1}
-    .pill{background:#fef9c3;border:1px solid #facc15;color:#854d0e;font-weight:800;padding:6px 10px;border-radius:999px;font-size:12px}
-    .btn-mini{background:#f1f5f9;border:1px solid #cbd5e1;color:#1e293b;font-weight:700;padding:7px 10px;border-radius:12px;font-size:12px;cursor:pointer}
-    .btn-mini.mic-on{background:#dcfce7;border-color:#22c55e;color:#166534}
-    main{max-width:560px;margin:0 auto;padding:12px;display:flex;flex-direction:column;gap:12px}
-    .meter{background:#fff;border-radius:14px;padding:10px 12px;border:1px solid #e2e8f0}
-    .meter-top{display:flex;justify-content:space-between;font-size:12px;font-weight:800;margin-bottom:6px}
-    .bar-bg{height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden}
-    .bar-fill{height:100%;width:0;background:linear-gradient(90deg,#22c55e,#f59e0b,#ef4444);transition:width .08s linear}
-    .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-    .tab-btn{padding:10px 4px;border-radius:14px;border:2px solid #e2e8f0;background:#fff;font-weight:800;font-size:12px;cursor:pointer}
-    .tab-btn.active{background:#ff7a00;border-color:#d96200;color:#fff}
-    .card{background:#fff;border-radius:20px;padding:16px;box-shadow:0 8px 20px rgba(15,23,42,.06);margin-bottom:12px}
-    .card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
-    h2{margin:0;font-size:18px}
-    .badge{background:#dcfce7;color:#166534;font-weight:800;font-size:11px;padding:5px 9px;border-radius:10px}
-    .desc{margin:0 0 10px;color:#64748b;font-size:13px}
-    .veh-grid,.color-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
-    .veh-btn{border:2px solid #e2e8f0;background:#f8fafc;border-radius:12px;padding:8px 4px;font-weight:800;font-size:12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}
-    .veh-btn.selected{border-color:#ff7a00;background:#fff7ed;color:#d96200}
-    .track{position:relative;height:72px;border-radius:16px;background:linear-gradient(90deg,#e0f2fe,#fef9c3 55%,#dcfce7);border:2px dashed #94a3b8;display:flex;align-items:center;padding:0 12px;overflow:hidden;margin-bottom:10px}
-    .runner{font-size:32px;transition:transform .2s ease;transform:translateX(0)}
-    .flag{margin-left:auto;font-size:26px}
-    .syls{display:flex;justify-content:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
-    .syl-btn{background:#eff6ff;border:2px solid #93c5fd;color:#1d4ed8;font-weight:900;font-size:16px;padding:10px 14px;border-radius:12px;cursor:pointer}
-    .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-    .btn-p{background:#ff7a00;color:#fff;border:none;border-radius:14px;padding:13px;font-size:14px;font-weight:800;cursor:pointer;width:100%}
-    .btn-s{background:#e2e8f0;color:#0f172a;border:none;border-radius:14px;padding:13px;font-size:14px;font-weight:800;cursor:pointer;width:100%}
-    .rocket-box{height:130px;border-radius:16px;background:linear-gradient(180deg,#090d16,#1e3a8a);display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;margin-bottom:10px}
-    .rocket{font-size:40px;transition:transform .14s ease;transform:translateY(0)}
-    .mem-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
-    .mem-card{height:58px;border-radius:12px;border:2px solid #cbd5e1;background:#eff6ff;font-size:24px;font-weight:900;cursor:pointer}
-    .mem-card.open{background:#fff7ed;border-color:#ff7a00}
-    .cups-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
-    .cup-btn{height:68px;border-radius:14px;border:2px solid #f59e0b;background:#fef3c7;font-size:30px;cursor:pointer}
-    .math-q{font-size:24px;font-weight:900;text-align:center;margin-bottom:10px}
-    .math-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-    .opt-btn{background:#eff6ff;border:2px solid #60a5fa;color:#1e3a8a;font-size:18px;font-weight:900;padding:11px;border-radius:12px;cursor:pointer}
-    .color-btn{height:48px;border-radius:12px;border:2px solid #fff;font-weight:800;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5);cursor:pointer}
-    .shape-btn{height:52px;border-radius:12px;border:2px solid #c4b5fd;background:#f5f3ff;font-size:22px;cursor:pointer}
-    .snake-board{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;background:#0f172a;padding:8px;border-radius:14px;margin-bottom:8px}
-    .snake-cell{height:40px;border-radius:8px;background:#1e293b;display:flex;align-items:center;justify-content:center;font-size:20px}
-    .dpad{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:220px;margin:0 auto}
-    .status{margin-top:8px;font-size:13px;font-weight:700;color:#2563eb;min-height:18px}
-    .stickers{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:24px}
-    .hidden{display:none}
+    :root {
+      --card: #ffffff;
+      --primary: #ff7a00;
+      --primary-dark: #d96200;
+      --blue: #2563eb;
+      --text: #1e293b;
+      --muted: #64748b;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: rgba(255, 122, 0, 0.25);
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, #dbeafe 0%, #f8fafc 45%, #fef3c7 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    #welcome-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: linear-gradient(160deg, #0ea5e9 0%, #2563eb 55%, #f59e0b 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      color: #fff;
+    }
+
+    .welcome-badge {
+      background: rgba(255, 255, 255, 0.22);
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+
+    .welcome-title {
+      font-size: 36px;
+      font-weight: 900;
+      line-height: 1.15;
+      margin: 0 0 10px;
+      text-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    }
+
+    .welcome-sub {
+      font-size: 16px;
+      max-width: 340px;
+      margin: 0 0 28px;
+      opacity: 0.96;
+    }
+
+    .start-btn {
+      background: #fde047;
+      color: #0f172a;
+      border: none;
+      border-radius: 22px;
+      padding: 18px 34px;
+      font-size: 20px;
+      font-weight: 900;
+      box-shadow: 0 8px 0 #ca8a04, 0 14px 24px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.96);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-bottom: 1px solid #e2e8f0;
+      gap: 8px;
+    }
+
+    .brand {
+      font-weight: 900;
+      font-size: 16px;
+      color: var(--primary);
+      line-height: 1.15;
+    }
+
+    .pill-group {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      background: #fef9c3;
+      border: 1px solid #facc15;
+      color: #854d0e;
+      font-weight: 800;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+
+    .btn-mini {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: var(--text);
+      font-weight: 700;
+      padding: 8px 11px;
+      border-radius: 12px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .btn-mini.mic-on {
+      background: #dcfce7;
+      border-color: #22c55e;
+      color: #166534;
+    }
+
+    main {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .mic-meter-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 10px 14px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    .mic-meter-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 800;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+
+    .mic-bar-bg {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .mic-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #22c55e, #f59e0b, #ef4444);
+      transition: width 0.08s linear;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .tab-btn {
+      padding: 11px 4px;
+      border-radius: 14px;
+      border: 2px solid #e2e8f0;
+      background: #fff;
+      font-weight: 800;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary-dark);
+      color: #fff;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+      border: 1px solid #f1f5f9;
+      margin-bottom: 14px;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 19px;
+    }
+
+    .reward-badge {
+      background: #dcfce7;
+      color: #166534;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 12px;
+      white-space: nowrap;
+    }
+
+    p.desc {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .vehicle-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .veh-btn {
+      border: 2px solid #e2e8f0;
+      background: #f8fafc;
+      border-radius: 14px;
+      padding: 10px 6px;
+      font-weight: 800;
+      font-size: 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .veh-btn.selected {
+      border-color: var(--primary);
+      background: #fff7ed;
+      color: var(--primary-dark);
+    }
+
+    .track {
+      position: relative;
+      height: 78px;
+      border-radius: 18px;
+      background: linear-gradient(90deg, #e0f2fe 0%, #fef9c3 55%, #dcfce7 100%);
+      border: 2px dashed #94a3b8;
+      display: flex;
+      align-items: center;
+      padding: 0 14px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .runner {
+      font-size: 34px;
+      transition: transform 0.22s ease;
+      transform: translateX(0px);
+    }
+
+    .finish-flag {
+      margin-left: auto;
+      font-size: 28px;
+    }
+
+    .syllables {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .syl-btn {
+      background: #eff6ff;
+      border: 2px solid #93c5fd;
+      color: #1d4ed8;
+      font-weight: 900;
+      font-size: 17px;
+      padding: 11px 16px;
+      border-radius: 14px;
+      cursor: pointer;
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 16px;
+      padding: 14px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #0f172a;
+      border: none;
+      border-radius: 16px;
+      padding: 14px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .rocket-box {
+      position: relative;
+      height: 140px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #090d16 0%, #1e3a8a 100%);
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+    }
+
+    .rocket {
+      font-size: 42px;
+      transition: transform 0.14s ease;
+      transform: translateY(0px);
+    }
+
+    .mem-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .mem-card {
+      height: 64px;
+      border-radius: 14px;
+      border: 2px solid #cbd5e1;
+      background: #eff6ff;
+      font-size: 26px;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mem-card.open {
+      background: #fff7ed;
+      border-color: var(--primary);
+    }
+
+    .cups-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .cup-btn {
+      height: 74px;
+      border-radius: 16px;
+      border: 2px solid #f59e0b;
+      background: #fef3c7;
+      font-size: 32px;
+      cursor: pointer;
+    }
+
+    .math-box {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .math-q {
+      font-size: 24px;
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+
+    .math-opts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .opt-btn {
+      background: #eff6ff;
+      border: 2px solid #60a5fa;
+      color: #1e3a8a;
+      font-size: 18px;
+      font-weight: 900;
+      padding: 12px;
+      border-radius: 14px;
+      cursor: pointer;
+    }
+
+    .color-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .color-btn {
+      height: 52px;
+      border-radius: 14px;
+      border: 3px solid #ffffff;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+      cursor: pointer;
+      font-weight: 800;
+      color: #fff;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+    }
+
+    .shape-btn {
+      height: 58px;
+      border-radius: 14px;
+      border: 2px solid #c4b5fd;
+      background: #f5f3ff;
+      font-size: 24px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .snake-board {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      background: #0f172a;
+      padding: 10px;
+      border-radius: 16px;
+      margin-bottom: 10px;
+    }
+
+    .snake-cell {
+      height: 44px;
+      border-radius: 10px;
+      background: #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+
+    .dpad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      max-width: 240px;
+      margin: 0 auto;
+    }
+
+    .status-line {
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--blue);
+      min-height: 18px;
+    }
+
+    .stickers {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      font-size: 24px;
+    }
+
+    .hidden {
+      display: none;
+    }
   </style>
 </head>
 <body>
   <div id="welcome-overlay">
-    <div style="background:rgba(255,255,255,.22);padding:6px 14px;border-radius:999px;font-weight:800;font-size:13px;margin-bottom:12px">METEHAN ÖZEL SÜRÜM</div>
-    <h1 style="font-size:34px;font-weight:900;margin:0 0 8px">Hoş Geldin<br/>Metehan!</h1>
-    <p style="font-size:15px;max-width:320px;margin:0 0 24px">Yarış, roket, hafıza, sihirli bardaklar, matematik, renkler, şekiller, yılan ve sürpriz yumurtalar seni bekliyor!</p>
+    <div class="welcome-badge">METEHAN ÖZEL SÜRÜM</div>
+    <h1 class="welcome-title">Hoş Geldin<br/>Metehan!</h1>
+    <p class="welcome-sub">Yarış, roket, hafıza, sihirli bardaklar, matematik, renkler, şekiller, yılan ve sürpriz yumurtalar seni bekliyor!</p>
     <button id="start-app-btn" class="start-btn" type="button">Oyuna Başla</button>
   </div>
+
   <header>
     <div class="brand">Konuşma<br/>Kahramanı</div>
-    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+    <div class="pill-group">
       <div class="pill" id="star-pill">Yıldız: 0</div>
       <button class="btn-mini" id="song-btn" type="button">🎵 Şarkı</button>
       <button class="btn-mini" id="mic-toggle-btn" type="button">Mikrofon: Kapalı</button>
     </div>
   </header>
+
   <main>
-    <div class="meter">
-      <div class="meter-top"><span id="mic-lbl">Mikrofon Seviyesi: Kapalı</span><span id="mic-pct">0%</span></div>
-      <div class="bar-bg"><div class="bar-fill" id="mic-bar"></div></div>
+    <div class="mic-meter-card">
+      <div class="mic-meter-top">
+        <span id="mic-info-label">Mikrofon Seviyesi: Kapalı</span>
+        <span id="mic-level-num">0%</span>
+      </div>
+      <div class="mic-bar-bg">
+        <div class="mic-bar-fill" id="mic-bar-fill"></div>
+      </div>
     </div>
+
     <div class="tabs">
       <button class="tab-btn active" id="tab-play" type="button">🏎️ Yarış</button>
       <button class="tab-btn" id="tab-brain" type="button">🧠 Zeka</button>
@@ -86,137 +537,814 @@
     </div>
         <div id="page-play">
       <section class="card">
-        <div class="card-top"><h2>Turbo Yarış Arabası</h2><div class="badge">Harika Söyledi!</div></div>
-        <p class="desc">Aracını seç, hecelere bas, ses ver veya İleri Sür de!</p>
-        <div class="veh-grid">
+        <div class="card-top">
+          <h2>Turbo Yarış Arabası</h2>
+          <div class="reward-badge">Harika Söyledi!</div>
+        </div>
+        <p class="desc">Aracını seç, hecelere bas, konuş veya İleri Sür butonuna dokun; bitiş çizgisine koşsun!</p>
+
+        <div class="vehicle-grid">
           <button class="veh-btn selected" id="veh-0" type="button"><span>🏎️</span><span>F1</span></button>
           <button class="veh-btn" id="veh-1" type="button"><span>🚓</span><span>Polis</span></button>
           <button class="veh-btn" id="veh-2" type="button"><span>🚒</span><span>İtfaiye</span></button>
           <button class="veh-btn" id="veh-3" type="button"><span>🦖</span><span>Dino</span></button>
         </div>
-        <div class="track" id="track"><div class="runner" id="runner">🏎️</div><div class="flag">🏁</div></div>
-        <div class="syls" id="syllables"></div>
-        <div class="row2">
-          <button class="btn-p" id="drive-btn" type="button">İleri Sür</button>
-          <button class="btn-s" id="new-word-btn" type="button">Yeni Kelime</button>
+
+        <div class="track" id="track">
+          <div class="runner" id="runner">🏎️</div>
+          <div class="finish-flag">🏁</div>
         </div>
-        <div class="status" id="race-status">Hazırız Metehan!</div>
+
+        <div class="syllables" id="syllables"></div>
+
+        <div class="action-row">
+          <button class="btn-primary" id="drive-btn" type="button">İleri Sür</button>
+          <button class="btn-secondary" id="new-word-btn" type="button">Yeni Kelime</button>
+        </div>
+        <div class="status-line" id="race-status">Hazırız Metehan! Hecelere basarak veya konuşarak başla.</div>
       </section>
+
       <section class="card">
-        <div class="card-top"><h2>Roket Uçurma</h2><div class="badge">Uzay Görevi</div></div>
-        <p class="desc">Ses ver veya Roketi Uçur butonuna bas!</p>
-        <div class="rocket-box"><div class="rocket" id="rocket">🚀</div></div>
-        <div class="row2">
-          <button class="btn-p" id="rocket-up-btn" type="button">Roketi Uçur</button>
-          <button class="btn-s" id="rocket-down-btn" type="button">İndir</button>
+        <div class="card-top">
+          <h2>Roket Uçurma</h2>
+          <div class="reward-badge">Uzay Görevi</div>
         </div>
-        <div class="status" id="rocket-status">Roket rampada.</div>
+        <p class="desc">"Aaaaaa!" de, mikrofon açıkken ses ver veya Uçur butonuna bas; roket yükselsin!</p>
+
+        <div class="rocket-box">
+          <div class="rocket" id="rocket">🚀</div>
+        </div>
+
+        <div class="action-row">
+          <button class="btn-primary" id="rocket-up-btn" type="button">Roketi Uçur</button>
+          <button class="btn-secondary" id="rocket-down-btn" type="button">İndir</button>
+        </div>
+        <div class="status-line" id="rocket-status">Roket rampada bekliyor.</div>
       </section>
     </div>
+
     <div id="page-brain" class="hidden">
       <section class="card">
-        <div class="card-top"><h2>Toplama &amp; Çıkarma</h2><div class="badge">+1 Yıldız</div></div>
-        <div class="math-q" id="math-q">2 + 1 = ?</div>
-        <div class="math-opts" id="math-opts"></div>
-        <div class="status" id="math-status">Doğru sayıyı seç!</div>
+        <div class="card-top">
+          <h2>Toplama &amp; Çıkarma</h2>
+          <div class="reward-badge">+1 Yıldız</div>
+        </div>
+        <div class="math-box">
+          <div class="math-q" id="math-q">2 + 1 = ?</div>
+          <div class="math-opts" id="math-opts"></div>
+        </div>
+        <div class="status-line" id="math-status">Doğru sayıyı seç!</div>
       </section>
+
       <section class="card">
-        <div class="card-top"><h2>Renk Avı</h2><div class="badge">+1 Yıldız</div></div>
+        <div class="card-top">
+          <h2>Renk Avı</h2>
+          <div class="reward-badge">+1 Yıldız</div>
+        </div>
         <p class="desc" id="color-target">Hedef renk: Kırmızı</p>
         <div class="color-row" id="color-row"></div>
-        <div class="status" id="color-status">İstenen renge dokun!</div>
+        <div class="status-line" id="color-status">İstenen renge dokun!</div>
       </section>
+
       <section class="card">
-        <div class="card-top"><h2>Şekil Bulmaca</h2><div class="badge">+1 Yıldız</div></div>
+        <div class="card-top">
+          <h2>Şekil Bulmaca</h2>
+          <div class="reward-badge">+1 Yıldız</div>
+        </div>
         <p class="desc" id="shape-target">Hedef şekil: Yıldız</p>
         <div class="color-row" id="shape-row"></div>
-        <div class="status" id="shape-status">İstenen şekle dokun!</div>
+        <div class="status-line" id="shape-status">İstenen şekle dokun!</div>
       </section>
     </div>
+
     <div id="page-arcade" class="hidden">
       <section class="card">
-        <div class="card-top"><h2>Sihirli Bardaklar</h2><div class="badge">+1 Yıldız</div></div>
-        <p class="desc">Altın yıldız hangi bardağın altında?</p>
+        <div class="card-top">
+          <h2>Sihirli Bardaklar</h2>
+          <div class="reward-badge">+1 Yıldız</div>
+        </div>
+        <p class="desc">Altın yıldız hangi bardağın altında? Tahmin et Metehan!</p>
         <div class="cups-row">
           <button class="cup-btn" id="cup-0" type="button">🥤</button>
           <button class="cup-btn" id="cup-1" type="button">🥤</button>
           <button class="cup-btn" id="cup-2" type="button">🥤</button>
         </div>
-        <button class="btn-s" id="shuffle-cups-btn" type="button">Bardakları Karıştır</button>
-        <div class="status" id="cup-status">Bir bardağa dokun!</div>
+        <button class="btn-secondary" id="shuffle-cups-btn" type="button">Bardakları Karıştır</button>
+        <div class="status-line" id="cup-status">Bir bardağa dokun!</div>
       </section>
+
       <section class="card">
-        <div class="card-top"><h2>Hafıza Kartları</h2><div class="badge">+1 Yıldız</div></div>
+        <div class="card-top">
+          <h2>Hafıza Kartları</h2>
+          <div class="reward-badge">+1 Yıldız</div>
+        </div>
+        <p class="desc">Aynı iki resmi bul ve yıldız kazan Metehan!</p>
         <div class="mem-grid" id="mem-grid"></div>
-        <button class="btn-s" id="reset-mem-btn" type="button">Kartları Karıştır</button>
-        <div class="status" id="mem-status">Eşleşen kartları bul!</div>
+        <button class="btn-secondary" id="reset-mem-btn" type="button">Kartları Karıştır</button>
+        <div class="status-line" id="mem-status">Eşleşen kartları bul!</div>
       </section>
+
       <section class="card">
-        <div class="card-top"><h2>Mini Yılan &amp; Elma</h2><div class="badge">+1 Yıldız</div></div>
+        <div class="card-top">
+          <h2>Mini Yılan &amp; Elma</h2>
+          <div class="reward-badge">+1 Yıldız</div>
+        </div>
+        <p class="desc">Yılanı yön tuşlarıyla yürüt ve elmayı yakala!</p>
         <div class="snake-board" id="snake-board"></div>
         <div class="dpad">
-          <div></div><button class="btn-s" id="snake-up" type="button">⬆️</button><div></div>
-          <button class="btn-s" id="snake-left" type="button">⬅️</button>
-          <button class="btn-s" id="snake-down" type="button">⬇️</button>
-          <button class="btn-s" id="snake-right" type="button">➡️</button>
+          <div></div>
+          <button class="btn-secondary" id="snake-up" type="button">⬆️</button>
+          <div></div>
+          <button class="btn-secondary" id="snake-left" type="button">⬅️</button>
+          <button class="btn-secondary" id="snake-down" type="button">⬇️</button>
+          <button class="btn-secondary" id="snake-right" type="button">➡️</button>
         </div>
-        <div class="status" id="snake-status">Elmaya doğru ilerle!</div>
+        <div class="status-line" id="snake-status">Elmaya doğru ilerle!</div>
       </section>
     </div>
+
     <div id="page-egg" class="hidden">
       <section class="card">
-        <h2>Sürpriz Yumurta</h2>
-        <p class="desc" id="egg-desc">Her 3 yıldızda yeni çıkartma! Yıldız: 0</p>
-        <button class="btn-p" id="egg-btn" type="button">Sürpriz Yumurta Aç (3 Yıldız)</button>
+        <h2>Sürpriz Yumurta &amp; Çıkartma Koleksiyonu</h2>
+        <p class="desc" id="egg-desc">Her 3 yıldızda yeni bir sürpriz çıkartma açılır! Şu anki yıldız: 0</p>
+        <button class="btn-primary" id="egg-btn" type="button">Sürpriz Yumurta Aç (3 Yıldız)</button>
         <div class="stickers" id="stickers"></div>
-        <div class="status" id="egg-status">Yıldız topla!</div>
+        <div class="status-line" id="egg-status">Yıldız toplayıp sürpriz çıkartmayı aç!</div>
       </section>
     </div>
-    <div class="status" id="live-log">Son işlem: Hazır</div>
+
+    <div class="status-line" id="live-click-log">Son işlem: Hazır</div>
   </main>
     <script>
-  (function(){
-    var stars=0,pos=0,rH=0,wIdx=0,cupIdx=Math.floor(Math.random()*3),cupLock=false,mathAns=3;
-    var words=[["A","RA","BA"],["RO","KET"],["TO","P"],["EL","MA"],["AR","MU","T"],["KA","LEM"]];
-    var prizes=["🦖","🚀","🏎️","🦁","👑","🌈","🛸","⭐"];
-    var palette=[{n:"Kırmızı",c:"#ef4444"},{n:"Mavi",c:"#3b82f6"},{n:"Yeşil",c:"#22c55e"},{n:"Mor",c:"#a855f7"}];
-    var shapes=[{n:"Yıldız",i:"⭐"},{n:"Kalp",i:"❤️"},{n:"Daire",i:"🔵"},{n:"Kare",i:"🟧"}];
-    var tCol=palette[0],tShp=shapes[0],memCards=[],memOpen=[],memDone=0,sx=1,sy=2,ax=3,ay=2;
-    var actx=null,stream=null,an=null,mArr=null,mOn=false,raf=null,lastV=0;
-    function log(t){var e=document.getElementById("live-log");if(e)e.textContent="Son işlem: "+t}
-    function beep(f,d,v){try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return;if(!actx)actx=new C();var run=function(){try{var o=actx.createOscillator(),g=actx.createGain();o.type="sine";o.frequency.setValueAtTime(f||587,actx.currentTime);g.gain.setValueAtTime(v||.22,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+(d||.16));o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+(d||.16))}catch(e){}};if(actx.state==="suspended"&&actx.resume)actx.resume().then(run).catch(run);else run()}catch(e){}}
-    function song(){[523,659,784,659,784].forEach(function(n,i){setTimeout(function(){beep(n,.15,.22)},i*145)})}
-    function addStar(){stars++;var p=document.getElementById("star-pill"),d=document.getElementById("egg-desc");if(p)p.textContent="Yıldız: "+stars;if(d)d.textContent="Her 3 yıldızda yeni çıkartma! Yıldız: "+stars}
-    function moveCar(d,m){var tr=document.getElementById("track"),ru=document.getElementById("runner"),rs=document.getElementById("race-status");var mx=Math.max(80,(tr?tr.clientWidth:280)-106);pos=Math.min(mx,pos+d);if(ru)ru.style.transform="translateX("+pos+"px)";if(rs)rs.textContent=m;if(pos>=mx-8){addStar();song();if(rs)rs.textContent="Bitiş! +1 Yıldız!";setTimeout(function(){pos=0;if(ru)ru.style.transform="translateX(0)";},700)}}
-    function moveRocket(d){var rk=document.getElementById("rocket"),rs=document.getElementById("rocket-status");rH=Math.min(92,rH+d);if(rk)rk.style.transform="translateY(-"+rH+"px)";if(rs)rs.textContent="Yükseklik: %"+Math.round((rH/92)*100);if(rH>=90){addStar();song();if(rs)rs.textContent="Uzay! +1 Yıldız!"}}
-    function renderSyl(){var b=document.getElementById("syllables");if(!b)return;b.innerHTML="";words[wIdx].forEach(function(s,i){var btn=document.createElement("button");btn.type="button";btn.className="syl-btn";btn.textContent=s;btn.addEventListener("click",function(){beep(460+i*90,.15,.2);log("Hece: "+s);moveCar(32,s+" hecesi!")});b.appendChild(btn)})}
-    function initMem(){var g=document.getElementById("mem-grid"),ms=document.getElementById("mem-status");if(!g)return;var base=["🚀","🦖","🏎️","⭐"],deck=base.concat(base).sort(function(){return Math.random()-.5});memCards=[];memOpen=[];memDone=0;g.innerHTML="";deck.forEach(function(sym,i){var c={i:i,sym:sym,o:false,d:false},btn=document.createElement("button");btn.type="button";btn.className="mem-card";btn.textContent="❓";memCards.push(c);btn.addEventListener("click",function(){if(c.o||c.d||memOpen.length>=2)return;beep(540,.12,.18);c.o=true;btn.textContent=sym;btn.className="mem-card open";memOpen.push(c);if(memOpen.length===2){var a=memOpen[0],b=memOpen[1];if(a.sym===b.sym){a.d=b.d=true;memDone+=2;memOpen=[];beep(784,.16,.2);if(memDone===memCards.length){addStar();if(ms)ms.textContent="Harika! +1 Yıldız!"}}else{beep(300,.14,.16);setTimeout(function(){a.o=b.o=false;if(g.children[a.i]){g.children[a.i].textContent="❓";g.children[a.i].className="mem-card"}if(g.children[b.i]){g.children[b.i].textContent="❓";g.children[b.i].className="mem-card"}memOpen=[]},600)}}});g.appendChild(btn)});if(ms)ms.textContent="Eşleşen kartları bul!"}
-    function nextMath(){var mq=document.getElementById("math-q"),mo=document.getElementById("math-opts");if(!mq||!mo)return;var plus=Math.random()>.4,a=Math.floor(Math.random()*5)+1,b=Math.floor(Math.random()*4)+1;if(!plus&&a<b){var t=a;a=b;b=t}mathAns=plus?a+b:a-b;mq.textContent=a+(plus?" + ":" - ")+b+" = ?";var opts=[mathAns];while(opts.length<3){var k=Math.max(0,mathAns+(Math.floor(Math.random()*5)-2));if(opts.indexOf(k)===-1)opts.push(k)}opts.sort(function(){return Math.random()-.5});mo.innerHTML="";opts.forEach(function(v){var btn=document.createElement("button");btn.type="button";btn.className="opt-btn";btn.textContent=v;btn.addEventListener("click",function(){var st=document.getElementById("math-status");if(v===mathAns){addStar();beep(784,.16,.2);if(st)st.textContent="Doğru! +1 Yıldız!";nextMath()}else{beep(290,.14,.16);if(st)st.textContent="Tekrar dene!"}});mo.appendChild(btn)})}
-    function initCol(){var ct=document.getElementById("color-target"),cr=document.getElementById("color-row");if(!ct||!cr)return;tCol=palette[Math.floor(Math.random()*palette.length)];ct.textContent="Hedef renk: "+tCol.n;cr.innerHTML="";palette.forEach(function(x){var btn=document.createElement("button");btn.type="button";btn.className="color-btn";btn.style.background=x.c;btn.textContent=x.n;btn.addEventListener("click",function(){var st=document.getElementById("color-status");if(x.n===tCol.n){addStar();beep(740,.16,.2);if(st)st.textContent="Süper! +1 Yıldız!";initCol()}else{beep(290,.14,.16);if(st)st.textContent="Hedef: "+tCol.n}});cr.appendChild(btn)})}
-    function initShp(){var st=document.getElementById("shape-target"),sr=document.getElementById("shape-row");if(!st||!sr)return;tShp=shapes[Math.floor(Math.random()*shapes.length)];st.textContent="Hedef şekil: "+tShp.n;sr.innerHTML="";shapes.forEach(function(x){var btn=document.createElement("button");btn.type="button";btn.className="shape-btn";btn.textContent=x.i;btn.addEventListener("click",function(){var ms=document.getElementById("shape-status");if(x.n===tShp.n){addStar();beep(760,.16,.2);if(ms)ms.textContent="Harika! +1 Yıldız!";initShp()}else{beep(290,.14,.16);if(ms)ms.textContent="Hedef: "+tShp.n}});sr.appendChild(btn)})}
-    function renderSnake(){var sb=document.getElementById("snake-board");if(!sb)return;sb.innerHTML="";for(var y=0;y<5;y++)for(var x=0;x<5;x++){var d=document.createElement("div");d.className="snake-cell";if(x===sx&&y===sy)d.textContent="🐍";else if(x===ax&&y===ay)d.textContent="🍎";sb.appendChild(d)}}
-    function setMicUI(t,p){var l=document.getElementById("mic-lbl"),n=document.getElementById("mic-pct"),b=document.getElementById("mic-bar");var v=Math.max(0,Math.min(100,Math.round(p||0)));if(l&&t)l.textContent=t;if(n)n.textContent=v+"%";if(b)b.style.width=v+"%"}
-    function stopMic(){mOn=false;if(raf)cancelAnimationFrame(raf);raf=null;if(stream){try{stream.getTracks().forEach(function(t){t.stop()})}catch(e){}stream=null}an=null;var mb=document.getElementById("mic-toggle-btn");if(mb){mb.textContent="Mikrofon: Kapalı";mb.className="btn-mini"}setMicUI("Mikrofon Seviyesi: Kapalı",0)}
-    function pollMic(){if(!mOn||!an||!mArr)return;try{an.getByteFrequencyData(mArr);var s=0;for(var i=0;i<mArr.length;i++)s+=mArr[i];var avg=s/mArr.length;setMicUI("Mikrofon Dinliyor!",Math.min(100,(avg/95)*100));var now=Date.now();if(avg>22&&now-lastV>320){lastV=now;moveCar(18,"Ses algılandı!");moveRocket(9)}}catch(e){}raf=requestAnimationFrame(pollMic)}
-    function startMic(){beep(659,.12,.18);if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){setMicUI("Mikrofon desteklenmiyor",0);return}setMicUI("İzin isteniyor...",0);navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){beep(784,.12,.2);stream=st;if(actx){var src=actx.createMediaStreamSource(stream);an=actx.createAnalyser();an.fftSize=256;src.connect(an);mArr=new Uint8Array(an.frequencyBinCount)}mOn=true;var mb=document.getElementById("mic-toggle-btn");if(mb){mb.textContent="Mikrofon: Açık";mb.className="btn-mini mic-on"}setMicUI("Mikrofon Dinliyor!",12);pollMic()}).catch(function(){stopMic();setMicUI("İzin verilmedi",0)})}
-    var on=function(id,fn){var e=document.getElementById(id);if(e)e.addEventListener("click",fn)};
-    on("start-app-btn",function(){var o=document.getElementById("welcome-overlay");if(o)o.style.display="none";song();log("Başla")});
-    on("song-btn",function(){song();moveCar(15,"Şarkı!");log("Şarkı")});
-    on("mic-toggle-btn",function(){if(mOn){stopMic();beep(392,.12,.16);log("Mikrofon kapalı")}else{startMic();log("Mikrofon açıldı")}});
-    var pages=["play","brain","arcade","egg"];pages.forEach(function(pg){on("tab-"+pg,function(){beep(523,.1,.16);log("Sekme: "+pg);pages.forEach(function(k){var pd=document.getElementById("page-"+k),tb=document.getElementById("tab-"+k),act=(k===pg);if(pd)pd.className=act?"":"hidden";if(tb)tb.className=act?"tab-btn active":"tab-btn"})})});
-    var vehs=[{i:"🏎️",n:"F1"},{i:"🚓",n:"Polis"},{i:"🚒",n:"İtfaiye"},{i:"🦖",n:"Dino"}];vehs.forEach(function(v,idx){on("veh-"+idx,function(){beep(587,.12,.18);log("Araç: "+v.n);vehs.forEach(function(_,k){var b=document.getElementById("veh-"+k);if(b)b.className=(k===idx)?"veh-btn selected":"veh-btn"});var r=document.getElementById("runner");if(r)r.textContent=v.i})});
-    on("drive-btn",function(){beep(640,.14,.22);moveCar(36,"Vınn!");log("İleri Sür")});
-    on("new-word-btn",function(){beep(466,.12,.18);wIdx=(wIdx+1)%words.length;pos=0;var r=document.getElementById("runner");if(r)r.style.transform="translateX(0)";renderSyl();var w=words[wIdx].join("");var rs=document.getElementById("race-status");if(rs)rs.textContent="Yeni kelime: "+w;log("Kelime: "+w)});
-    on("rocket-up-btn",function(){beep(440+rH*5,.15,.22);moveRocket(24);log("Roket")});
-    on("rocket-down-btn",function(){beep(330,.14,.18);rH=0;var rk=document.getElementById("rocket"),rs=document.getElementById("rocket-status");if(rk)rk.style.transform="translateY(0)";if(rs)rs.textContent="Rampada.";log("İndir")});
-    [0,1,2].forEach(function(idx){on("cup-"+idx,function(){if(cupLock)return;cupLock=true;var cs=document.getElementById("cup-status");[0,1,2].forEach(function(x){var b=document.getElementById("cup-"+x);if(b)b.textContent=(x===cupIdx)?"⭐":"❌"});if(idx===cupIdx){addStar();song();if(cs)cs.textContent="Yıldızı buldun! +1 Yıldız!"}else{beep(280,.15,.18);if(cs)cs.textContent="Boş! Tekrar dene."}log("Bardak "+(idx+1))})});
-    on("shuffle-cups-btn",function(){beep(494,.12,.18);cupIdx=Math.floor(Math.random()*3);cupLock=false;[0,1,2].forEach(function(x){var b=document.getElementById("cup-"+x);if(b)b.textContent="🥤"});var cs=document.getElementById("cup-status");if(cs)cs.textContent="Karıştırıldı!";log("Bardak karıştır")});
-    on("reset-mem-btn",function(){beep(494,.12,.18);initMem();log("Kart karıştır")});
-    function sMove(dx,dy){sx=Math.max(0,Math.min(4,sx+dx));sy=Math.max(0,Math.min(4,sy+dy));var ss=document.getElementById("snake-status");if(sx===ax&&sy===ay){addStar();song();if(ss)ss.textContent="Elma! +1 Yıldız!";ax=Math.floor(Math.random()*5);ay=Math.floor(Math.random()*5)}else{beep(480,.09,.15);if(ss)ss.textContent="İlerliyor..."}renderSnake();log("Yılan")}
-    on("snake-up",function(){sMove(0,-1)});on("snake-down",function(){sMove(0,1)});on("snake-left",function(){sMove(-1,0)});on("snake-right",function(){sMove(1,0)});
-    on("egg-btn",function(){var es=document.getElementById("egg-status");if(stars<3){beep(300,.14,.16);if(es)es.textContent="3 yıldız lazım ("+stars+"/3)";return}stars-=3;addStar();stars--;var g=prizes[Math.floor(Math.random()*prizes.length)],sc=document.getElementById("stickers");if(sc){var sp=document.createElement("span");sp.textContent=g;sc.appendChild(sp)}song();if(es)es.textContent="Çıkartma: "+g;log("Yumurta")});
-    renderSyl();initMem();nextMath();initCol();initShp();renderSnake();
-  })();
+    (function () {
+      var stars = 0;
+      var progress = 0;
+      var rocketHeight = 0;
+      var wordIndex = 0;
+      var words = [["A","RA","BA"],["RO","KET"],["TO","P"],["EL","MA"],["AR","MU","T"],["KA","LEM"]];
+      var prizes = ["🦖","🚀","🏎️","🦁","👑","🌈","🛸","⭐"];
+
+      var audioCtx = null;
+      var micStream = null;
+      var analyser = null;
+      var micDataArr = null;
+      var micActive = false;
+      var micRafId = null;
+      var lastVoiceTrigger = 0;
+
+      var memCards = [];
+      var memOpen = [];
+      var memMatched = 0;
+
+      var cupStarIdx = Math.floor(Math.random() * 3);
+      var cupLocked = false;
+
+      var mathAnswer = 3;
+
+      var palette = [
+        { name: "Kırmızı", hex: "#ef4444" },
+        { name: "Mavi", hex: "#3b82f6" },
+        { name: "Yeşil", hex: "#22c55e" },
+        { name: "Mor", hex: "#a855f7" }
+      ];
+      var targetColor = palette[0];
+
+      var shapes = [
+        { name: "Yıldız", icon: "⭐" },
+        { name: "Kalp", icon: "❤️" },
+        { name: "Daire", icon: "🔵" },
+        { name: "Kare", icon: "🟧" }
+      ];
+      var targetShape = shapes[0];
+
+      var snakeX = 1;
+      var snakeY = 2;
+      var appleX = 3;
+      var appleY = 2;
+
+      function setLog(text) {
+        var el = document.getElementById("live-click-log");
+        if (el) el.textContent = "Son işlem: " + text;
+      }
+
+      function ensureAudio() {
+        try {
+          if (!audioCtx) {
+            var Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) audioCtx = new Ctx();
+          }
+          if (audioCtx && audioCtx.state === "suspended") {
+            audioCtx.resume();
+          }
+        } catch (e) {}
+      }
+
+      function playTone(freq, dur, vol) {
+        try {
+          ensureAudio();
+          if (!audioCtx) return;
+          var runOsc = function () {
+            try {
+              var osc = audioCtx.createOscillator();
+              var gain = audioCtx.createGain();
+              osc.type = "sine";
+              osc.frequency.setValueAtTime(freq || 587, audioCtx.currentTime);
+              gain.gain.setValueAtTime(vol || 0.2, audioCtx.currentTime);
+              gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + (dur || 0.18));
+              osc.connect(gain);
+              gain.connect(audioCtx.destination);
+              osc.start();
+              osc.stop(audioCtx.currentTime + (dur || 0.18));
+            } catch (err) {}
+          };
+          if (audioCtx.state === "suspended" && typeof audioCtx.resume === "function") {
+            audioCtx.resume().then(runOsc).catch(runOsc);
+          } else {
+            runOsc();
+          }
+        } catch (e) {}
+      }
+
+      function playSong() {
+        var notes = [523, 659, 784, 659, 784];
+        for (var i = 0; i < notes.length; i++) {
+          (function (n, idx) {
+            setTimeout(function () { playTone(n, 0.16, 0.22); }, idx * 150);
+          })(notes[i], i);
+        }
+      }
+
+      function updateStars() {
+        var sp = document.getElementById("star-pill");
+        var ed = document.getElementById("egg-desc");
+        if (sp) sp.textContent = "Yıldız: " + stars;
+        if (ed) ed.textContent = "Her 3 yıldızda yeni bir sürpriz çıkartma açılır! Şu anki yıldız: " + stars;
+      }
+
+      function addStar() {
+        stars += 1;
+        updateStars();
+      }
+
+      function stepRace(delta, msg) {
+        var tr = document.getElementById("track");
+        var ru = document.getElementById("runner");
+        var rs = document.getElementById("race-status");
+        var maxMove = Math.max(80, (tr ? tr.clientWidth : 280) - 106);
+        progress = Math.min(maxMove, progress + delta);
+        if (ru) ru.style.transform = "translateX(" + progress + "px)";
+        if (rs) rs.textContent = msg;
+        if (progress >= maxMove - 8) {
+          addStar();
+          playSong();
+          if (rs) rs.textContent = "Bitiş çizgisi! +1 Yıldız kazandın Metehan!";
+          setTimeout(function () {
+            progress = 0;
+            if (ru) ru.style.transform = "translateX(0px)";
+          }, 700);
+        }
+      }
+
+      function stepRocket(delta) {
+        var rk = document.getElementById("rocket");
+        var rks = document.getElementById("rocket-status");
+        rocketHeight = Math.min(92, rocketHeight + delta);
+        if (rk) rk.style.transform = "translateY(-" + rocketHeight + "px)";
+        if (rks) rks.textContent = "Roket yükseliyor: %" + Math.round((rocketHeight / 92) * 100);
+        if (rocketHeight >= 90) {
+          addStar();
+          playSong();
+          if (rks) rks.textContent = "Uzaya çıktın Metehan! +1 Yıldız!";
+        }
+      }
+
+      function renderSyllables() {
+        var box = document.getElementById("syllables");
+        if (!box) return;
+        box.innerHTML = "";
+        var list = words[wordIndex];
+        for (var i = 0; i < list.length; i++) {
+          (function (syl, idx) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "syl-btn";
+            b.textContent = syl;
+            b.addEventListener("click", function () {
+              playTone(460 + idx * 90, 0.16, 0.2);
+              setLog("Hece: " + syl);
+              stepRace(32, syl + " hecesi okundu!");
+            });
+            box.appendChild(b);
+          })(list[i], i);
+        }
+      }
+
+      function initMem() {
+        var grid = document.getElementById("mem-grid");
+        var ms = document.getElementById("mem-status");
+        if (!grid) return;
+        var base = ["🚀","🦖","🏎️","⭐"];
+        var deck = base.concat(base).sort(function () { return Math.random() - 0.5; });
+        memCards = [];
+        memOpen = [];
+        memMatched = 0;
+        grid.innerHTML = "";
+        for (var i = 0; i < deck.length; i++) {
+          (function (sym, idx) {
+            var card = { idx: idx, sym: sym, open: false, matched: false };
+            memCards.push(card);
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "mem-card";
+            btn.textContent = "❓";
+            btn.addEventListener("click", function () {
+              if (card.open || card.matched || memOpen.length >= 2) return;
+              playTone(540, 0.14, 0.18);
+              card.open = true;
+              btn.textContent = card.sym;
+              btn.className = "mem-card open";
+              memOpen.push(card);
+              setLog("Kart açıldı: " + sym);
+              if (memOpen.length === 2) {
+                var a = memOpen[0];
+                var b = memOpen[1];
+                if (a.sym === b.sym) {
+                  a.matched = true;
+                  b.matched = true;
+                  memMatched += 2;
+                  memOpen = [];
+                  playTone(784, 0.18, 0.2);
+                  if (memMatched === memCards.length) {
+                    addStar();
+                    if (ms) ms.textContent = "Tüm kartları buldun Metehan! +1 Yıldız!";
+                  }
+                } else {
+                  playTone(300, 0.15, 0.16);
+                  setTimeout(function () {
+                    a.open = false;
+                    b.open = false;
+                    if (grid.children[a.idx]) {
+                      grid.children[a.idx].textContent = "❓";
+                      grid.children[a.idx].className = "mem-card";
+                    }
+                    if (grid.children[b.idx]) {
+                      grid.children[b.idx].textContent = "❓";
+                      grid.children[b.idx].className = "mem-card";
+                    }
+                    memOpen = [];
+                  }, 600);
+                }
+              }
+            });
+            grid.appendChild(btn);
+          })(deck[i], i);
+        }
+        if (ms) ms.textContent = "Eşleşen kartları bul!";
+      }
+
+      function nextMath() {
+        var mq = document.getElementById("math-q");
+        var mo = document.getElementById("math-opts");
+        if (!mq || !mo) return;
+        var isPlus = Math.random() > 0.4;
+        var a = Math.floor(Math.random() * 5) + 1;
+        var b = Math.floor(Math.random() * 4) + 1;
+        if (!isPlus && a < b) { var t = a; a = b; b = t; }
+        mathAnswer = isPlus ? a + b : a - b;
+        mq.textContent = a + (isPlus ? " + " : " - ") + b + " = ?";
+        var opts = [mathAnswer];
+        while (opts.length < 3) {
+          var cand = Math.max(0, mathAnswer + (Math.floor(Math.random() * 5) - 2));
+          if (opts.indexOf(cand) === -1) opts.push(cand);
+        }
+        opts.sort(function () { return Math.random() - 0.5; });
+        mo.innerHTML = "";
+        for (var i = 0; i < opts.length; i++) {
+          (function (val) {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "opt-btn";
+            btn.textContent = String(val);
+            btn.addEventListener("click", function () {
+              var st = document.getElementById("math-status");
+              setLog("Matematik seçimi: " + val);
+              if (val === mathAnswer) {
+                addStar();
+                playTone(784, 0.18, 0.2);
+                if (st) st.textContent = "Doğru Metehan! +1 Yıldız!";
+                nextMath();
+              } else {
+                playTone(290, 0.15, 0.16);
+                if (st) st.textContent = "Tekrar deneyelim!";
+              }
+            });
+            mo.appendChild(btn);
+          })(opts[i]);
+        }
+      }
+
+      function initColors() {
+        var ct = document.getElementById("color-target");
+        var cr = document.getElementById("color-row");
+        if (!ct || !cr) return;
+        targetColor = palette[Math.floor(Math.random() * palette.length)];
+        ct.textContent = "Hedef renk: " + targetColor.name;
+        cr.innerHTML = "";
+        for (var i = 0; i < palette.length; i++) {
+          (function (c) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "color-btn";
+            b.style.background = c.hex;
+            b.textContent = c.name;
+            b.addEventListener("click", function () {
+              var st = document.getElementById("color-status");
+              setLog("Renk seçimi: " + c.name);
+              if (c.name === targetColor.name) {
+                addStar();
+                playTone(740, 0.18, 0.2);
+                if (st) st.textContent = "Süper! " + c.name + " rengini buldun! +1 Yıldız!";
+                initColors();
+              } else {
+                playTone(290, 0.15, 0.16);
+                if (st) st.textContent = "Bu " + c.name + ", hedefimiz " + targetColor.name + "!";
+              }
+            });
+            cr.appendChild(b);
+          })(palette[i]);
+        }
+      }
+
+      function initShapes() {
+        var st = document.getElementById("shape-target");
+        var sr = document.getElementById("shape-row");
+        if (!st || !sr) return;
+        targetShape = shapes[Math.floor(Math.random() * shapes.length)];
+        st.textContent = "Hedef şekil: " + targetShape.name;
+        sr.innerHTML = "";
+        for (var i = 0; i < shapes.length; i++) {
+          (function (sh) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "shape-btn";
+            b.textContent = sh.icon;
+            b.addEventListener("click", function () {
+              var msgEl = document.getElementById("shape-status");
+              setLog("Şekil seçimi: " + sh.name);
+              if (sh.name === targetShape.name) {
+                addStar();
+                playTone(760, 0.18, 0.2);
+                if (msgEl) msgEl.textContent = "Harika! " + sh.name + " şeklini buldun! +1 Yıldız!";
+                initShapes();
+              } else {
+                playTone(290, 0.15, 0.16);
+                if (msgEl) msgEl.textContent = "Bu " + sh.name + ", hedefimiz " + targetShape.name + "!";
+              }
+            });
+            sr.appendChild(b);
+          })(shapes[i]);
+        }
+      }
+
+      function renderSnake() {
+        var sb = document.getElementById("snake-board");
+        if (!sb) return;
+        sb.innerHTML = "";
+        for (var y = 0; y < 5; y++) {
+          for (var x = 0; x < 5; x++) {
+            var cell = document.createElement("div");
+            cell.className = "snake-cell";
+            if (x === snakeX && y === snakeY) {
+              cell.textContent = "🐍";
+            } else if (x === appleX && y === appleY) {
+              cell.textContent = "🍎";
+            }
+            sb.appendChild(cell);
+          }
+        }
+      }
+            function updateMicUI(labelText, pct) {
+        var lbl = document.getElementById("mic-info-label");
+        var num = document.getElementById("mic-level-num");
+        var bar = document.getElementById("mic-bar-fill");
+        var clamped = Math.max(0, Math.min(100, Math.round(pct || 0)));
+        if (lbl && labelText) lbl.textContent = labelText;
+        if (num) num.textContent = clamped + "%";
+        if (bar) bar.style.width = clamped + "%";
+      }
+
+      function stopMic() {
+        micActive = false;
+        if (micRafId) {
+          cancelAnimationFrame(micRafId);
+          micRafId = null;
+        }
+        if (micStream) {
+          try {
+            var tracks = micStream.getTracks();
+            for (var i = 0; i < tracks.length; i++) tracks[i].stop();
+          } catch (e) {}
+          micStream = null;
+        }
+        analyser = null;
+        var mb = document.getElementById("mic-toggle-btn");
+        if (mb) {
+          mb.textContent = "Mikrofon: Kapalı";
+          mb.className = "btn-mini";
+        }
+        updateMicUI("Mikrofon Seviyesi: Kapalı", 0);
+      }
+
+      function pollMic() {
+        if (!micActive || !analyser || !micDataArr) return;
+        try {
+          analyser.getByteFrequencyData(micDataArr);
+          var sum = 0;
+          for (var i = 0; i < micDataArr.length; i++) sum += micDataArr[i];
+          var avg = sum / micDataArr.length;
+          var pct = Math.min(100, (avg / 95) * 100);
+          updateMicUI("Mikrofon Dinliyor (Konuş veya Üfle!)", pct);
+          var now = Date.now();
+          if (avg > 22 && now - lastVoiceTrigger > 320) {
+            lastVoiceTrigger = now;
+            stepRace(18, "Ses algılandı! Araba ilerliyor!");
+            stepRocket(9);
+          }
+        } catch (e) {}
+        micRafId = requestAnimationFrame(pollMic);
+      }
+
+      function startMic() {
+        ensureAudio();
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          updateMicUI("Mikrofon API bulunamadı", 0);
+          return;
+        }
+        updateMicUI("Mikrofon izni isteniyor...", 0);
+        navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+          ensureAudio();
+          micStream = stream;
+          if (audioCtx) {
+            var src = audioCtx.createMediaStreamSource(micStream);
+            analyser = audioCtx.createAnalyser();
+            analyser.fftSize = 256;
+            src.connect(analyser);
+            micDataArr = new Uint8Array(analyser.frequencyBinCount);
+          }
+          micActive = true;
+          var mb = document.getElementById("mic-toggle-btn");
+          if (mb) {
+            mb.textContent = "Mikrofon: Açık";
+            mb.className = "btn-mini mic-on";
+          }
+          updateMicUI("Mikrofon Dinliyor (Konuş veya Üfle!)", 12);
+          pollMic();
+        }).catch(function () {
+          stopMic();
+          updateMicUI("Mikrofon izni verilmedi", 0);
+        });
+      }
+
+      var startBtn = document.getElementById("start-app-btn");
+      if (startBtn) {
+        startBtn.addEventListener("click", function () {
+          var ov = document.getElementById("welcome-overlay");
+          if (ov) ov.style.display = "none";
+          playSong();
+          setLog("Oyuna Başla tıklandı");
+        });
+      }
+
+      var songBtn = document.getElementById("song-btn");
+      if (songBtn) {
+        songBtn.addEventListener("click", function () {
+          playSong();
+          setLog("Şarkı çalındı");
+          stepRace(15, "Şarkı başladı! İleri!");
+        });
+      }
+
+      var micBtn = document.getElementById("mic-toggle-btn");
+      if (micBtn) {
+        micBtn.addEventListener("click", function () {
+          if (micActive) {
+            stopMic();
+            playTone(392, 0.14, 0.18);
+            setLog("Mikrofon kapatıldı");
+          } else {
+            playTone(659, 0.14, 0.2);
+            setLog("Mikrofon açılıyor");
+            startMic();
+          }
+        });
+      }
+
+      var pageMap = [
+        { btnId: "tab-play", pageId: "page-play", label: "Yarış sekmesi" },
+        { btnId: "tab-brain", pageId: "page-brain", label: "Zeka sekmesi" },
+        { btnId: "tab-arcade", pageId: "page-arcade", label: "Oyun sekmesi" },
+        { btnId: "tab-egg", pageId: "page-egg", label: "Sürpriz sekmesi" }
+      ];
+      for (var p = 0; p < pageMap.length; p++) {
+        (function (cfg) {
+          var b = document.getElementById(cfg.btnId);
+          if (b) {
+            b.addEventListener("click", function () {
+              playTone(523, 0.12, 0.18);
+              setLog(cfg.label);
+              for (var k = 0; k < pageMap.length; k++) {
+                var pDiv = document.getElementById(pageMap[k].pageId);
+                var tBtn = document.getElementById(pageMap[k].btnId);
+                var active = (pageMap[k].pageId === cfg.pageId);
+                if (pDiv) pDiv.className = active ? "" : "hidden";
+                if (tBtn) tBtn.className = active ? "tab-btn active" : "tab-btn";
+              }
+            });
+          }
+        })(pageMap[p]);
+      }
+
+      var vehList = [
+        { id: "veh-0", icon: "🏎️", name: "F1" },
+        { id: "veh-1", icon: "🚓", name: "Polis" },
+        { id: "veh-2", icon: "🚒", name: "İtfaiye" },
+        { id: "veh-3", icon: "🦖", name: "Dino" }
+      ];
+      for (var v = 0; v < vehList.length; v++) {
+        (function (vh) {
+          var vb = document.getElementById(vh.id);
+          if (vb) {
+            vb.addEventListener("click", function () {
+              playTone(587, 0.13, 0.18);
+              setLog("Araç: " + vh.name);
+              for (var m = 0; m < vehList.length; m++) {
+                var elV = document.getElementById(vehList[m].id);
+                if (elV) elV.className = (vehList[m].id === vh.id) ? "veh-btn selected" : "veh-btn";
+              }
+              var ru = document.getElementById("runner");
+              if (ru) ru.textContent = vh.icon;
+            });
+          }
+        })(vehList[v]);
+      }
+
+      var driveBtn = document.getElementById("drive-btn");
+      if (driveBtn) {
+        driveBtn.addEventListener("click", function () {
+          playTone(640, 0.15, 0.22);
+          setLog("İleri Sür");
+          stepRace(36, "Vınn! Araba hızlandı!");
+        });
+      }
+
+      var newWordBtn = document.getElementById("new-word-btn");
+      if (newWordBtn) {
+        newWordBtn.addEventListener("click", function () {
+          playTone(466, 0.14, 0.2);
+          wordIndex = (wordIndex + 1) % words.length;
+          progress = 0;
+          var r = document.getElementById("runner");
+          if (r) r.style.transform = "translateX(0px)";
+          renderSyllables();
+          var w = words[wordIndex].join("");
+          setLog("Yeni kelime: " + w);
+          var rs = document.getElementById("race-status");
+          if (rs) rs.textContent = "Yeni kelime: " + w;
+        });
+      }
+
+      var rUp = document.getElementById("rocket-up-btn");
+      if (rUp) {
+        rUp.addEventListener("click", function () {
+          playTone(440 + rocketHeight * 5, 0.16, 0.22);
+          setLog("Roket uçuyor");
+          stepRocket(24);
+        });
+      }
+
+      var rDown = document.getElementById("rocket-down-btn");
+      if (rDown) {
+        rDown.addEventListener("click", function () {
+          playTone(330, 0.15, 0.18);
+          setLog("Roket indi");
+          rocketHeight = 0;
+          var rk = document.getElementById("rocket");
+          var rks = document.getElementById("rocket-status");
+          if (rk) rk.style.transform = "translateY(0px)";
+          if (rks) rks.textContent = "Roket rampaya indi.";
+        });
+      }
+
+      for (var cIdx = 0; cIdx < 3; cIdx++) {
+        (function (idx) {
+          var cb = document.getElementById("cup-" + idx);
+          if (cb) {
+            cb.addEventListener("click", function () {
+              if (cupLocked) return;
+              cupLocked = true;
+              var cs = document.getElementById("cup-status");
+              setLog("Bardak " + (idx + 1));
+              for (var x = 0; x < 3; x++) {
+                var cEl = document.getElementById("cup-" + x);
+                if (cEl) cEl.textContent = (x === cupStarIdx) ? "⭐" : "❌";
+              }
+              if (idx === cupStarIdx) {
+                addStar();
+                playSong();
+                if (cs) cs.textContent = "Tebrikler Metehan! Yıldızı buldun! +1 Yıldız!";
+              } else {
+                playTone(280, 0.16, 0.18);
+                if (cs) cs.textContent = "Boş çıktı, karıştırıp tekrar dene!";
+              }
+            });
+          }
+        })(cIdx);
+      }
+
+      var shufBtn = document.getElementById("shuffle-cups-btn");
+      if (shufBtn) {
+        shufBtn.addEventListener("click", function () {
+          playTone(494, 0.14, 0.18);
+          setLog("Bardaklar karıştırıldı");
+          cupStarIdx = Math.floor(Math.random() * 3);
+          cupLocked = false;
+          for (var x = 0; x < 3; x++) {
+            var cEl = document.getElementById("cup-" + x);
+            if (cEl) cEl.textContent = "🥤";
+          }
+          var cs = document.getElementById("cup-status");
+          if (cs) cs.textContent = "Bardaklar karıştırıldı, seç bakalım!";
+        });
+      }
+
+      var resetMemBtn = document.getElementById("reset-mem-btn");
+      if (resetMemBtn) {
+        resetMemBtn.addEventListener("click", function () {
+          playTone(494, 0.14, 0.18);
+          setLog("Kartlar karıştırıldı");
+          initMem();
+        });
+      }
+
+      function moveSnakeBy(dx, dy) {
+        snakeX = Math.max(0, Math.min(4, snakeX + dx));
+        snakeY = Math.max(0, Math.min(4, snakeY + dy));
+        var ss = document.getElementById("snake-status");
+        setLog("Yılan hareket etti");
+        if (snakeX === appleX && snakeY === appleY) {
+          addStar();
+          playSong();
+          if (ss) ss.textContent = "Harika! Elmayı yakaladın! +1 Yıldız!";
+          appleX = Math.floor(Math.random() * 5);
+          appleY = Math.floor(Math.random() * 5);
+        } else {
+          playTone(480, 0.1, 0.16);
+          if (ss) ss.textContent = "Yılan ilerliyor...";
+        }
+        renderSnake();
+      }
+
+      var sUp = document.getElementById("snake-up");
+      var sDown = document.getElementById("snake-down");
+      var sLeft = document.getElementById("snake-left");
+      var sRight = document.getElementById("snake-right");
+      if (sUp) sUp.addEventListener("click", function () { moveSnakeBy(0, -1); });
+      if (sDown) sDown.addEventListener("click", function () { moveSnakeBy(0, 1); });
+      if (sLeft) sLeft.addEventListener("click", function () { moveSnakeBy(-1, 0); });
+      if (sRight) sRight.addEventListener("click", function () { moveSnakeBy(1, 0); });
+
+      var eggBtn = document.getElementById("egg-btn");
+      if (eggBtn) {
+        eggBtn.addEventListener("click", function () {
+          var es = document.getElementById("egg-status");
+          setLog("Sürpriz Yumurta");
+          if (stars < 3) {
+            playTone(300, 0.15, 0.16);
+            if (es) es.textContent = "Henüz 3 yıldız olmadı (" + stars + "/3). Oyunlarla yıldız topla!";
+            return;
+          }
+          stars -= 3;
+          updateStars();
+          var gift = prizes[Math.floor(Math.random() * prizes.length)];
+          var sc = document.getElementById("stickers");
+          if (sc) {
+            var sp = document.createElement("span");
+            sp.textContent = gift;
+            sc.appendChild(sp);
+          }
+          playSong();
+          if (es) es.textContent = "Sürpriz çıkartma açıldı: " + gift;
+        });
+      }
+
+      renderSyllables();
+      updateStars();
+      initMem();
+      nextMath();
+      initColors();
+      initShapes();
+      renderSnake();
+    })();
   </script>
 </body>
 </html>
