@@ -28,6 +28,13 @@
       min-height: 100vh;
     }
 
+    /* JS'siz Garanti Açılış Kapatma */
+    #start-gate {
+      position: fixed;
+      opacity: 0;
+      pointer-events: none;
+    }
+
     #welcome-overlay {
       position: fixed;
       inset: 0;
@@ -40,6 +47,10 @@
       padding: 24px;
       text-align: center;
       color: #fff;
+    }
+
+    #start-gate:checked ~ #welcome-overlay {
+      display: none !important;
     }
 
     .welcome-badge {
@@ -68,6 +79,7 @@
     }
 
     .start-btn {
+      display: inline-block;
       background: #fde047;
       color: #0f172a;
       border: none;
@@ -418,11 +430,13 @@
   </style>
 </head>
 <body>
+  <input type="checkbox" id="start-gate" />
+
   <div id="welcome-overlay">
     <div class="welcome-badge">METEHAN ÖZEL SÜRÜM</div>
     <h1 class="welcome-title">Hoş Geldin<br/>Metehan!</h1>
     <p class="welcome-sub">Heceler, yarış, roket, hafıza, renkler, matematik ve sürpriz yumurtalar seni bekliyor!</p>
-    <button id="start-app-btn" class="start-btn" type="button" onclick="window.enterMetehanApp && window.enterMetehanApp()">Oyuna Başla</button>
+    <label for="start-gate" id="start-app-btn" class="start-btn">Oyuna Başla</label>
   </div>
 
   <header>
@@ -536,24 +550,6 @@
   </main>
 
   <script>
-    window.enterMetehanApp = function () {
-      try {
-        var ov = document.getElementById("welcome-overlay");
-        if (ov) {
-          ov.style.display = "none";
-          ov.classList.add("hidden");
-        }
-      } catch (e) {}
-
-      try {
-        if ("speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined") {
-          var u = new SpeechSynthesisUtterance("Hoş geldin Metehan");
-          u.lang = "tr-TR";
-          window.speechSynthesis.speak(u);
-        }
-      } catch (e) {}
-    };
-
     (function () {
       try {
         var stars = 0;
@@ -577,11 +573,8 @@
         ];
         var prizes = ["🦖", "🚀", "🏎️", "🦁", "👑", "🌈", "🛸", "⭐"];
 
-        var startBtn = document.getElementById("start-app-btn");
-        if (startBtn) {
-          startBtn.addEventListener("click", window.enterMetehanApp);
-        }
-
+        var startGate = document.getElementById("start-gate");
+        var welcomeOverlay = document.getElementById("welcome-overlay");
         var starPill = document.getElementById("star-pill");
         var songBtn = document.getElementById("song-btn");
         var micBtn = document.getElementById("mic-toggle-btn");
@@ -613,6 +606,21 @@
         var eggBtn = document.getElementById("egg-btn");
         var stickers = document.getElementById("stickers");
         var eggStatus = document.getElementById("egg-status");
+
+        if (startGate) {
+          startGate.addEventListener("change", function () {
+            if (startGate.checked && welcomeOverlay) {
+              welcomeOverlay.style.display = "none";
+            }
+            try {
+              if ("speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined") {
+                var u = new SpeechSynthesisUtterance("Hoş geldin Metehan");
+                u.lang = "tr-TR";
+                window.speechSynthesis.speak(u);
+              }
+            } catch (e) {}
+          });
+        }
 
         function ensureAudio() {
           try {
@@ -687,10 +695,4 @@
             setTimeout(function () {
               progress = 0;
               if (runner) runner.style.transform = "translateX(0px)";
-            }, 800);
-          }
-        }
-
-        function stepRocket(delta) {
-          rocketHeight = Math.min(92, rocketHeight + delta);
-          if (rocket) rocket.style.transform = "translateY(-" + rocketHeight + "px)";
+   
